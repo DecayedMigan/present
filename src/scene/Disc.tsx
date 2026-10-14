@@ -1,17 +1,67 @@
 import { useEffect, useMemo, type RefObject } from 'react'
-import { useTexture } from '@react-three/drei'
-import { Path, Shape, ExtrudeGeometry, SRGBColorSpace, type Group } from 'three'
-import { chapters } from '../content/chapters'
+import { CanvasTexture, Path, Shape, ExtrudeGeometry, SRGBColorSpace, type Group } from 'three'
+import { chapters, type Chapter } from '../content/chapters'
 import { usePresentationStore } from '../store/presentationStore'
 
 interface DiscProps {
   discRef: RefObject<Group | null>
 }
 
+function makeDiscLabelTexture(chapter: Chapter): CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1024
+  canvas.height = 1024
+  const context = canvas.getContext('2d')!
+  const gradient = context.createRadialGradient(512, 470, 60, 512, 512, 520)
+  gradient.addColorStop(0, chapter.accentSoft)
+  gradient.addColorStop(0.55, '#172023')
+  gradient.addColorStop(1, '#080a0b')
+  context.fillStyle = gradient
+  context.fillRect(0, 0, 1024, 1024)
+
+  context.strokeStyle = chapter.accent
+  context.lineWidth = 3
+  for (let radius = 210; radius < 480; radius += 44) {
+    context.globalAlpha = 0.12 + radius / 1800
+    context.beginPath()
+    context.arc(512, 512, radius, 0, Math.PI * 2)
+    context.stroke()
+  }
+
+  context.globalAlpha = 1
+  context.fillStyle = chapter.accent
+  context.font = '600 34px Arial, sans-serif'
+  context.letterSpacing = '8px'
+  context.fillText(chapter.catalogue, 110, 155)
+  context.fillStyle = '#f3f0e8'
+  context.font = '112px Georgia, serif'
+  context.fillText(chapter.title, 108, 300)
+  context.fillStyle = 'rgba(243,240,232,.7)'
+  context.font = '28px Georgia, serif'
+  context.fillText(`${chapter.artist}  ·  ${chapter.year}`, 114, 360)
+
+  context.save()
+  context.translate(760, 730)
+  context.rotate(-0.4)
+  context.strokeStyle = chapter.accent
+  context.lineWidth = 14
+  context.globalAlpha = 0.65
+  context.beginPath()
+  context.moveTo(-170, 150)
+  context.quadraticCurveTo(-20, -160, 150, -120)
+  context.stroke()
+  context.restore()
+
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  texture.anisotropy = 8
+  return texture
+}
+
 export function Disc({ discRef }: DiscProps) {
   const currentDiscIndex = usePresentationStore((state) => state.currentDiscIndex)
   const chapter = chapters[currentDiscIndex]
-  const texture = useTexture(chapter.artwork)
+  const texture = useMemo(() => makeDiscLabelTexture(chapter), [chapter])
   const discGeometry = useMemo(() => {
     const shape = new Shape()
     shape.absarc(0, 0, 2.35, 0, Math.PI * 2, false)
@@ -31,13 +81,8 @@ export function Disc({ discRef }: DiscProps) {
     return geometry
   }, [])
 
-  useEffect(() => {
-    texture.colorSpace = SRGBColorSpace
-    texture.anisotropy = 8
-    texture.needsUpdate = true
-  }, [texture])
-
   useEffect(() => () => discGeometry.dispose(), [discGeometry])
+  useEffect(() => () => texture.dispose(), [texture])
 
   return (
     <group ref={discRef} position={[0, 0.34, 0]}>

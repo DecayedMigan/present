@@ -47,7 +47,7 @@ export function JewelCase({ lidRef, discRef }: JewelCaseProps) {
         <cylinderGeometry args={[2.62, 2.62, 0.08, 96]} />
         <meshPhysicalMaterial color="#111416" roughness={0.32} metalness={0.18} transparent opacity={0.82} />
       </mesh>
-      <mesh position={[0, 0.23, 0]}>
+      <mesh position={[0, 0.23, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[2.45, 0.055, 16, 128]} />
         <meshStandardMaterial color="#2b3032" roughness={0.34} metalness={0.55} />
       </mesh>

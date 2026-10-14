@@ -12,10 +12,11 @@ export function SceneStage() {
         dpr={[1, 1.6]}
         camera={{ position: [0, 5.3, 9.2], fov: 38, near: 0.1, far: 50 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        onCreated={({ gl }) => {
+        onCreated={({ gl, camera }) => {
           gl.toneMapping = ACESFilmicToneMapping
           gl.toneMappingExposure = 1.15
           gl.outputColorSpace = SRGBColorSpace
+          camera.lookAt(0, -0.25, 0)
         }}
         fallback={<div className="webgl-fallback">三维场景暂不可用，演示内容仍可继续浏览。</div>}
       >
