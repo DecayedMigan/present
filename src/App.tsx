@@ -5,6 +5,7 @@ import { chapters } from './content/chapters'
 import { usePresentationKeyboard } from './hooks/usePresentationKeyboard'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { SceneStage } from './scene/SceneStage'
+import { SceneErrorBoundary } from './scene/SceneErrorBoundary'
 import { usePresentationStore } from './store/presentationStore'
 
 export function App() {
@@ -28,7 +29,9 @@ export function App() {
         <ChapterPanel chapter={chapter} />
         <section className="object-stage" aria-label="当前唱片的三维展台">
           <p className="object-index" aria-hidden="true">OBJECT / 0{currentDiscIndex + 1}</p>
-          <SceneStage />
+          <SceneErrorBoundary>
+            <SceneStage reducedMotion={reducedMotion} />
+          </SceneErrorBoundary>
           <div className="object-caption" aria-hidden="true">
             <span>12 CM</span><span>COMPACT DISC</span><span>STEREO</span>
           </div>

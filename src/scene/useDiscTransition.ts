@@ -4,9 +4,19 @@ import type { Group } from 'three'
 import { usePresentationStore } from '../store/presentationStore'
 import { transitionTiming } from './discTransition'
 
+export function settleDiscTransition(lid: Group, disc: Group): void {
+  lid.rotation.set(0, 0, 0)
+  disc.position.set(0, 0.34, 0)
+  disc.rotation.set(0, 0, 0)
+  const store = usePresentationStore.getState()
+  store.commitPendingDisc()
+  usePresentationStore.getState().finishTransition()
+}
+
 export function useDiscTransition(
   lidRef: RefObject<Group | null>,
   discRef: RefObject<Group | null>,
+  reducedMotion: boolean,
 ): void {
   const isAnimating = usePresentationStore((state) => state.isAnimating)
 
@@ -17,6 +27,10 @@ export function useDiscTransition(
 
     const lid = lidRef.current
     const disc = discRef.current
+    if (reducedMotion) {
+      settleDiscTransition(lid, disc)
+      return
+    }
     const timing = transitionTiming(false)
     const timeline = gsap.timeline({
       defaults: { overwrite: 'auto' },
@@ -41,5 +55,5 @@ export function useDiscTransition(
     return () => {
       timeline.kill()
     }
-  }, [discRef, isAnimating, lidRef])
+  }, [discRef, isAnimating, lidRef, reducedMotion])
 }

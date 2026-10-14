@@ -22,7 +22,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
   position: relative;
   isolation: isolate;
   min-height: 100svh;
-  overflow: hidden;
+  overflow-x: clip;
   background:
     linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) 0 0 / 72px 72px,
     linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px) 0 0 / 72px 72px,
@@ -139,13 +139,14 @@ kbd { display: inline-grid; place-items: center; min-width: 17px; height: 17px; 
 }
 
 @media (max-width: 620px) {
+  .app-shell { padding-bottom: 78px; }
   .masthead { height: 62px; padding: 0 20px; }
   .icon-button span { display: none; }
   .chapter-heading h1 { font-size: clamp(56px, 19vw, 82px); }
   .chapter-panel { padding: 36px 20px 28px; }
   .object-stage { min-height: 40svh; }
   .scene-placeholder, .scene-canvas, .webgl-fallback { min-height: 40svh; }
-  .disc-selector { position: sticky; bottom: 0; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  .disc-selector { position: fixed; left: 0; right: 0; bottom: 0; min-height: 0; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); z-index: 20; }
   .disc-options { gap: 6px; grid-template-columns: repeat(3, 1fr); }
   .disc-option { grid-template-columns: 1fr; place-items: center; padding: 7px 4px; gap: 5px; text-align: center; }
   .disc-thumbnail { width: 44px; height: 44px; }

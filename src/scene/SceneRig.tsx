@@ -4,14 +4,22 @@ import { MathUtils, type Group } from 'three'
 import { JewelCase } from './JewelCase'
 import { useDiscTransition } from './useDiscTransition'
 
-export function SceneRig() {
+interface SceneRigProps {
+  reducedMotion: boolean
+}
+
+export function SceneRig({ reducedMotion }: SceneRigProps) {
   const rigRef = useRef<Group>(null)
   const lidRef = useRef<Group>(null)
   const discRef = useRef<Group>(null)
-  useDiscTransition(lidRef, discRef)
+  useDiscTransition(lidRef, discRef, reducedMotion)
 
   useFrame((state, delta) => {
     if (!rigRef.current) return
+    if (reducedMotion) {
+      rigRef.current.rotation.set(-0.19, -0.12, -0.035)
+      return
+    }
     const targetY = state.pointer.x * 0.09 - 0.12
     const targetX = -0.19 - state.pointer.y * 0.045
     rigRef.current.rotation.y = MathUtils.damp(rigRef.current.rotation.y, targetY, 4, delta)

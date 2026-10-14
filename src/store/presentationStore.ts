@@ -7,6 +7,7 @@ export interface PresentationSnapshot {
   pendingDiscIndex: number | null
   currentSectionIndex: number
   isAnimating: boolean
+  sceneAvailable: boolean
 }
 
 interface PresentationActions {
@@ -15,6 +16,7 @@ interface PresentationActions {
   finishTransition: () => void
   selectSection: (index: number) => void
   stepSection: (delta: -1 | 1) => void
+  disableScene: () => void
 }
 
 export type PresentationStore = PresentationSnapshot & PresentationActions
@@ -24,6 +26,7 @@ export const initialPresentationState: PresentationSnapshot = {
   pendingDiscIndex: null,
   currentSectionIndex: 0,
   isAnimating: false,
+  sceneAvailable: true,
 }
 
 export const usePresentationStore = create<PresentationStore>((set, get) => ({
@@ -37,7 +40,7 @@ export const usePresentationStore = create<PresentationStore>((set, get) => ({
       state.isAnimating
     ) return false
 
-    if (reducedMotion) {
+    if (reducedMotion || !state.sceneAvailable) {
       set({
         currentDiscIndex: index,
         pendingDiscIndex: null,
@@ -68,5 +71,19 @@ export const usePresentationStore = create<PresentationStore>((set, get) => ({
     const state = get()
     const sectionCount = chapters[state.currentDiscIndex].sections.length
     set({ currentSectionIndex: wrapIndex(state.currentSectionIndex + delta, sectionCount) })
+  },
+  disableScene: () => {
+    const state = get()
+    if (state.pendingDiscIndex !== null) {
+      set({
+        sceneAvailable: false,
+        currentDiscIndex: state.pendingDiscIndex,
+        pendingDiscIndex: null,
+        currentSectionIndex: 0,
+        isAnimating: false,
+      })
+      return
+    }
+    set({ sceneAvailable: false, pendingDiscIndex: null, isAnimating: false })
   },
 }))

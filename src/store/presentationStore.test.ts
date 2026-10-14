@@ -49,4 +49,23 @@ describe('presentation store', () => {
     expect(usePresentationStore.getState().requestDisc(3)).toBe(false)
     expect(usePresentationStore.getState().requestDisc(0)).toBe(false)
   })
+
+  it('settles a pending request and switches immediately after the scene fails', () => {
+    usePresentationStore.getState().requestDisc(1)
+    usePresentationStore.getState().disableScene()
+
+    expect(usePresentationStore.getState()).toMatchObject({
+      sceneAvailable: false,
+      currentDiscIndex: 1,
+      pendingDiscIndex: null,
+      isAnimating: false,
+    })
+
+    expect(usePresentationStore.getState().requestDisc(2)).toBe(true)
+    expect(usePresentationStore.getState()).toMatchObject({
+      currentDiscIndex: 2,
+      pendingDiscIndex: null,
+      isAnimating: false,
+    })
+  })
 })
