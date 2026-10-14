@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#24170f"/><stop offset=".58" stop-color="#6f301c"/><stop offset="1" stop-color="#130d0a"/></linearGradient><pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48L48 0" stroke="#ff9a5c" stroke-opacity=".08"/></pattern></defs>
+  <rect width="1000" height="1000" fill="url(#s)"/><rect width="1000" height="1000" fill="url(#p)"/><circle cx="500" cy="500" r="468" fill="none" stroke="#ff9a5c" stroke-width="4"/>
+  <path d="M80 674h840v190H80z" fill="#120c09"/><path d="M118 674V432h112v242M258 674V352h148v322M430 674V492h90v182M544 674V275h150v399M718 674V395h174v279" fill="#1b100b" stroke="#d96332" stroke-width="5"/>
+  <g fill="#ffb06e" opacity=".78"><path d="M285 390h30v46h-30zM346 390h30v46h-30zM574 325h34v58h-34zM630 325h34v58h-34zM758 445h38v42h-38zM818 445h38v42h-38z"/></g>
+  <circle cx="500" cy="500" r="94" fill="#23110a" stroke="#ffc39c" stroke-width="5"/><circle cx="500" cy="500" r="34" fill="#ff9a5c"/>
+  <text x="88" y="126" fill="#fff1e7" font-family="serif" font-size="66" letter-spacing="8">鹿港小镇</text><text x="92" y="174" fill="#ff9a5c" font-family="sans-serif" font-size="18" letter-spacing="8">LUKANG TOWN · CITY ARCHIVE 02</text>
+</svg>

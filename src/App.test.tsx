@@ -1,0 +1,68 @@
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { App } from './App'
+import { initialPresentationState, usePresentationStore } from './store/presentationStore'
+
+vi.mock('./scene/SceneStage', () => ({
+  SceneStage: () => <div data-testid="scene-stage" aria-hidden="true" />,
+}))
+
+beforeEach(() => {
+  usePresentationStore.setState(initialPresentationState)
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    value: vi.fn().mockReturnValue({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }),
+  })
+})
+
+describe('presentation interface', () => {
+  it('keeps semantic chapter content visible alongside the WebGL stage', () => {
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: '兰花草' })).toBeVisible()
+    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+    expect(screen.getByTestId('scene-stage')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /选择鹿港小镇/ })).toBeEnabled()
+  })
+
+  it('requests a disc from its selector and shows the committed chapter', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /选择鹿港小镇/ }))
+
+    expect(usePresentationStore.getState()).toMatchObject({
+      pendingDiscIndex: 1,
+      isAnimating: true,
+    })
+
+    act(() => {
+      usePresentationStore.getState().commitPendingDisc()
+      usePresentationStore.getState().finishTransition()
+    })
+    expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
+    expect(screen.getByText('台北不是我的家')).toBeVisible()
+  })
+
+  it('supports section keyboard navigation without trapping unrelated keys', () => {
+    render(<App />)
+    fireEvent.keyDown(window, { key: 'ArrowRight' })
+    expect(screen.getByText('从纸页走进合唱')).toBeVisible()
+
+    fireEvent.keyDown(window, { key: 'ArrowLeft' })
+    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+  })
+
+  it('exposes a fullscreen presentation control', () => {
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(document.documentElement, 'requestFullscreen', {
+      configurable: true,
+      value: requestFullscreen,
+    })
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /全屏演示/ }))
+    expect(requestFullscreen).toHaveBeenCalledOnce()
+  })
+})
