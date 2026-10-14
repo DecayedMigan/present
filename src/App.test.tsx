@@ -37,12 +37,14 @@ describe('presentation interface', () => {
       pendingDiscIndex: 1,
       isAnimating: true,
     })
+    expect(screen.getByRole('region', { name: '当前唱片的三维展台' })).toHaveClass('is-expanded')
 
     act(() => {
       usePresentationStore.getState().commitPendingDisc()
       usePresentationStore.getState().finishTransition()
     })
     expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
+    expect(screen.getByRole('region', { name: '当前唱片的三维展台' })).not.toHaveClass('is-expanded')
     expect(screen.getByText('台北不是我的家')).toBeVisible()
     expect(screen.getByRole('button', { name: '暂停《鹿港小镇》' })).toBeVisible()
   })

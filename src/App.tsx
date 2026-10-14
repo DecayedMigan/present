@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { AudioPlayer } from './components/AudioPlayer'
 import { ChapterPanel } from './components/ChapterPanel'
 import { DiscSelector } from './components/DiscSelector'
 import { Masthead } from './components/Masthead'
@@ -10,6 +12,7 @@ import { usePresentationStore } from './store/presentationStore'
 
 export function App() {
   const currentDiscIndex = usePresentationStore((state) => state.currentDiscIndex)
+  const isAnimating = usePresentationStore((state) => state.isAnimating)
   const reducedMotion = useReducedMotion()
   const chapter = chapters[currentDiscIndex]
   const [isPlaying, setIsPlaying] = useState(false)
@@ -28,16 +31,14 @@ export function App() {
       <Masthead />
       <main className="presentation-main">
         <ChapterPanel chapter={chapter} />
-        <section className="object-stage" aria-label="当前唱片的三维展台">
-          <SceneErrorBoundary>
-            <SceneStage reducedMotion={reducedMotion} isPlaying={isPlaying} />
-          </SceneErrorBoundary>
-          <AudioPlayer chapter={chapter} onPlayingChange={setIsPlaying} />
-        </section>
       </main>
+      <section className={`object-stage${isAnimating ? ' is-expanded' : ''}`} aria-label="当前唱片的三维展台">
+        <SceneErrorBoundary>
+          <SceneStage reducedMotion={reducedMotion} isPlaying={isPlaying} />
+        </SceneErrorBoundary>
+        <AudioPlayer chapter={chapter} onPlayingChange={setIsPlaying} />
+      </section>
       <DiscSelector reducedMotion={reducedMotion} />
     </div>
   )
 }
-import { useState } from 'react'
-import { AudioPlayer } from './components/AudioPlayer'

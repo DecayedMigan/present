@@ -33,6 +33,7 @@ export function useDiscTransition(
     }
     const timing = transitionTiming(false)
     const timeline = gsap.timeline({
+      delay: 0.5,
       defaults: { overwrite: 'auto' },
       onComplete: () => usePresentationStore.getState().finishTransition(),
     })

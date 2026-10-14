@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { MathUtils, type Group } from 'three'
 import { JewelCase } from './JewelCase'
 import { useDiscTransition } from './useDiscTransition'
+import { usePresentationStore } from '../store/presentationStore'
 
 interface SceneRigProps {
   reducedMotion: boolean
@@ -17,7 +18,7 @@ export function SceneRig({ reducedMotion, isPlaying }: SceneRigProps) {
 
   useFrame((state, delta) => {
     if (!rigRef.current) return
-    if (isPlaying && discRef.current && !reducedMotion) {
+    if (isPlaying && discRef.current && !reducedMotion && !usePresentationStore.getState().isAnimating) {
       discRef.current.rotation.y += delta * 0.85
     }
     if (reducedMotion) {
