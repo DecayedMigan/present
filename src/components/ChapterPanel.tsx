@@ -15,19 +15,14 @@ export function ChapterPanel({ chapter }: ChapterPanelProps) {
   return (
     <article className="chapter-panel" id="story" aria-live="polite">
       <div className="chapter-heading">
-        <p className="catalogue">{chapter.catalogue}</p>
         <h1>{chapter.title}</h1>
         <p className="chapter-subtitle">{chapter.subtitle}</p>
         <div className="chapter-meta">
-          <span>{chapter.artist}</span><span>{chapter.year}</span>
+          <span>{chapter.artist}</span><span>{chapter.album}</span><span>{chapter.year}</span>
         </div>
       </div>
 
       <div className={`section-copy section-${section.layout}`} key={`${chapter.id}-${section.id}`}>
-        <div className="section-rule">
-          <span>{section.indexLabel}</span>
-          <span>{section.kicker}</span>
-        </div>
         <h2>{section.title}</h2>
         <p className="section-body">{section.body}</p>
         {section.quote && <blockquote>{section.quote}</blockquote>}
@@ -48,7 +43,7 @@ export function ChapterPanel({ chapter }: ChapterPanelProps) {
               aria-label={`前往第 ${index + 1} 节：${item.title}`}
               aria-current={index === currentSectionIndex ? 'step' : undefined}
             >
-              <span>{String(index + 1).padStart(2, '0')}</span>
+              <span aria-hidden="true" />
             </button>
           ))}
         </div>

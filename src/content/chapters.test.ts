@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { chapters } from './chapters'
 
 describe('chapter catalogue', () => {
-  it('provides three distinct complete chapters with replaceable local artwork', () => {
+  it('provides three distinct complete chapters with local cover and audio assets', () => {
     expect(chapters.map((chapter) => chapter.title)).toEqual([
       '兰花草',
       '鹿港小镇',
@@ -12,8 +12,8 @@ describe('chapter catalogue', () => {
 
     for (const chapter of chapters) {
       expect(chapter.sections.length).toBeGreaterThanOrEqual(4)
-      expect(chapter.artwork).toMatch(/^\/artwork\/.+\.svg$/)
-      expect(chapter.description.length).toBeGreaterThan(20)
+      expect(chapter.artwork).toMatch(/^\/artwork\/.+\.(jpg|webp)$/)
+      expect(chapter.audio).toMatch(/^\/audio\/.+\.mp3$/)
       expect(chapter.sections.every((section) => section.body.length > 30)).toBe(true)
     }
   })

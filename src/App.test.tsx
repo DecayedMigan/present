@@ -4,7 +4,7 @@ import { App } from './App'
 import { initialPresentationState, usePresentationStore } from './store/presentationStore'
 
 vi.mock('./scene/SceneStage', () => ({
-  SceneStage: () => <div data-testid="scene-stage" aria-hidden="true" />,
+  SceneStage: ({ isPlaying }: { isPlaying: boolean }) => <div data-testid="scene-stage" data-playing={isPlaying} aria-hidden="true" />,
 }))
 
 beforeEach(() => {
@@ -44,6 +44,7 @@ describe('presentation interface', () => {
     })
     expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
     expect(screen.getByText('台北不是我的家')).toBeVisible()
+    expect(screen.getByRole('button', { name: '暂停《鹿港小镇》' })).toBeVisible()
   })
 
   it('supports section keyboard navigation without trapping unrelated keys', () => {
@@ -64,5 +65,16 @@ describe('presentation interface', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: /全屏演示/ }))
     expect(requestFullscreen).toHaveBeenCalledOnce()
+  })
+
+  it('offers one clear audio control and passes playback state to the disc', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('button', { name: '播放《兰花草》' }))
+
+    expect(play).toHaveBeenCalledOnce()
+    expect(screen.getByTestId('scene-stage')).toHaveAttribute('data-playing', 'true')
+    expect(screen.queryByText(/OBJECT|COMPACT DISC|COLLECTION|换碟/)).not.toBeInTheDocument()
   })
 })

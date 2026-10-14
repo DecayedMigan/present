@@ -13,7 +13,6 @@ export function DiscSelector({ reducedMotion }: DiscSelectorProps) {
 
   return (
     <nav className="disc-selector" aria-label="唱片选择">
-      <p className="selector-title">COLLECTION <span>03 DISCS</span></p>
       <div className="disc-options">
         {chapters.map((chapter, index) => {
           const active = index === currentDiscIndex
@@ -33,17 +32,11 @@ export function DiscSelector({ reducedMotion }: DiscSelectorProps) {
               </span>
               <span className="disc-option-copy">
                 <b>{chapter.title}</b>
-                <small>{chapter.artist} · {chapter.year}</small>
+                <small>{chapter.artist}</small>
               </span>
-              <span className="disc-number">0{index + 1}</span>
             </button>
           )
         })}
-      </div>
-      <div className="keyboard-legend" aria-hidden="true">
-        <span><kbd>←</kbd><kbd>→</kbd> 篇章</span>
-        <span><kbd>↑</kbd><kbd>↓</kbd> 换碟</span>
-        <span><kbd>F</kbd> 全屏</span>
       </div>
     </nav>
   )

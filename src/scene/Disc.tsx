@@ -32,7 +32,7 @@ function makeDiscLabelTexture(chapter: Chapter): CanvasTexture {
   context.fillStyle = chapter.accent
   context.font = '600 34px Arial, sans-serif'
   context.letterSpacing = '8px'
-  context.fillText(chapter.catalogue, 110, 155)
+  context.fillText(chapter.album, 110, 155)
   context.fillStyle = '#f3f0e8'
   context.font = '112px Georgia, serif'
   context.fillText(chapter.title, 108, 300)

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <defs><radialGradient id="b"><stop stop-color="#273529"/><stop offset="1" stop-color="#0d120e"/></radialGradient><filter id="n"><feTurbulence baseFrequency=".7" numOctaves="3"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
-  <rect width="1000" height="1000" fill="url(#b)"/><circle cx="500" cy="500" r="468" fill="none" stroke="#b8db72" stroke-width="3" opacity=".65"/>
-  <g fill="none" stroke="#b8db72" stroke-linecap="round"><path d="M500 780C465 632 476 453 527 208" stroke-width="16"/><path d="M490 635C388 590 326 501 308 392C416 417 479 504 490 635Z" fill="#698d48" stroke-width="6"/><path d="M512 508C613 446 662 350 654 256C556 303 514 394 512 508Z" fill="#8dae59" stroke-width="6"/><path d="M520 305c-47-70-17-141 43-156c42 69 9 129-43 156Z" fill="#d5e69f" stroke-width="5"/></g>
-  <circle cx="500" cy="500" r="92" fill="#11160f" stroke="#e9f4c2" stroke-width="5"/><circle cx="500" cy="500" r="34" fill="#d7e4b8"/>
-  <text x="90" y="132" fill="#e7eddc" font-family="serif" font-size="70" letter-spacing="14">兰花草</text><text x="94" y="178" fill="#b8db72" font-family="sans-serif" font-size="18" letter-spacing="8">ORCHID GRASS · FIELD NOTE 01</text>
-  <rect width="1000" height="1000" opacity=".2" filter="url(#n)"/>
-</svg>

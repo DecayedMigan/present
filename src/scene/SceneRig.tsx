@@ -6,9 +6,10 @@ import { useDiscTransition } from './useDiscTransition'
 
 interface SceneRigProps {
   reducedMotion: boolean
+  isPlaying: boolean
 }
 
-export function SceneRig({ reducedMotion }: SceneRigProps) {
+export function SceneRig({ reducedMotion, isPlaying }: SceneRigProps) {
   const rigRef = useRef<Group>(null)
   const lidRef = useRef<Group>(null)
   const discRef = useRef<Group>(null)
@@ -16,6 +17,9 @@ export function SceneRig({ reducedMotion }: SceneRigProps) {
 
   useFrame((state, delta) => {
     if (!rigRef.current) return
+    if (isPlaying && discRef.current && !reducedMotion) {
+      discRef.current.rotation.y += delta * 0.85
+    }
     if (reducedMotion) {
       rigRef.current.rotation.set(-0.19, -0.12, -0.035)
       return
@@ -27,7 +31,7 @@ export function SceneRig({ reducedMotion }: SceneRigProps) {
   })
 
   return (
-    <group ref={rigRef} position={[0, -0.48, 0.2]} rotation={[-0.19, -0.12, -0.035]} scale={0.84}>
+    <group ref={rigRef} position={[0, -0.48, 0.2]} rotation={[-0.19, -0.12, -0.035]} scale={0.64}>
       <JewelCase lidRef={lidRef} discRef={discRef} />
     </group>
   )

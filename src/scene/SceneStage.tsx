@@ -6,9 +6,10 @@ import { SceneRig } from './SceneRig'
 
 interface SceneStageProps {
   reducedMotion: boolean
+  isPlaying: boolean
 }
 
-export function SceneStage({ reducedMotion }: SceneStageProps) {
+export function SceneStage({ reducedMotion, isPlaying }: SceneStageProps) {
   return (
     <div className="scene-canvas" role="img" aria-label="透明 CD 盒三维展示区">
       <Canvas
@@ -28,7 +29,7 @@ export function SceneStage({ reducedMotion }: SceneStageProps) {
           <ambientLight intensity={0.45} />
           <directionalLight position={[4, 7, 5]} intensity={3.2} color="#fff8e9" castShadow shadow-mapSize={[1024, 1024]} />
           <pointLight position={[-4, 2, 2]} intensity={20} distance={12} color="#89c9d8" />
-          <SceneRig reducedMotion={reducedMotion} />
+          <SceneRig reducedMotion={reducedMotion} isPlaying={isPlaying} />
           <ContactShadows position={[0, -1.03, 0]} opacity={0.5} scale={10} blur={2.8} far={4} color="#000000" />
           <Environment resolution={128}>
             <Lightformer form="rect" intensity={4} position={[0, 5, -2]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 3, 1]} color="#fffaf0" />

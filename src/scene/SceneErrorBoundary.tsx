@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { Component, type ReactNode } from 'react'
 import { usePresentationStore } from '../store/presentationStore'
 
 interface SceneErrorBoundaryProps {
@@ -16,7 +16,7 @@ export class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, Scene
     return { failed: true }
   }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo): void {
+  componentDidCatch(): void {
     usePresentationStore.getState().disableScene()
   }
 
