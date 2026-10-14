@@ -18,6 +18,9 @@ export function SceneRig({ reducedMotion, isPlaying }: SceneRigProps) {
 
   useFrame((state, delta) => {
     if (!rigRef.current) return
+    const swapping = usePresentationStore.getState().isAnimating
+    const scale = MathUtils.damp(rigRef.current.scale.x, swapping ? 1.04 : 0.9, 4, delta)
+    rigRef.current.scale.setScalar(scale)
     if (isPlaying && discRef.current && !reducedMotion && !usePresentationStore.getState().isAnimating) {
       discRef.current.rotation.y += delta * 0.85
     }

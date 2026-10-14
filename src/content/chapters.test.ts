@@ -4,8 +4,8 @@ import { chapters } from './chapters'
 describe('chapter catalogue', () => {
   it('provides three distinct complete chapters with local cover and audio assets', () => {
     expect(chapters.map((chapter) => chapter.title)).toEqual([
-      '兰花草',
       '鹿港小镇',
+      '兰花草',
       '乡愁',
     ])
     expect(new Set(chapters.map((chapter) => chapter.accent)).size).toBe(3)

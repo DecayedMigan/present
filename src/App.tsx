@@ -20,7 +20,7 @@ export function App() {
 
   return (
     <div
-      className="app-shell"
+      className={`app-shell${isAnimating ? ' is-swapping' : ''}`}
       style={{
         '--accent': chapter.accent,
         '--accent-soft': chapter.accentSoft,
@@ -28,17 +28,19 @@ export function App() {
       } as React.CSSProperties}
     >
       <div className="cover-background" aria-hidden="true" />
-      <Masthead />
-      <main className="presentation-main">
-        <ChapterPanel chapter={chapter} />
-      </main>
+      <div className="presentation-ui" inert={isAnimating} aria-hidden={isAnimating || undefined}>
+        <Masthead />
+        <main className="presentation-main">
+          <ChapterPanel chapter={chapter} />
+        </main>
+        <DiscSelector reducedMotion={reducedMotion} />
+      </div>
       <section className={`object-stage${isAnimating ? ' is-expanded' : ''}`} aria-label="当前唱片的三维展台">
         <SceneErrorBoundary>
           <SceneStage reducedMotion={reducedMotion} isPlaying={isPlaying} />
         </SceneErrorBoundary>
         <AudioPlayer chapter={chapter} onPlayingChange={setIsPlaying} />
       </section>
-      <DiscSelector reducedMotion={reducedMotion} />
     </div>
   )
 }

@@ -25,6 +25,7 @@ export function usePresentationKeyboard(reducedMotion: boolean): void {
       event.preventDefault()
 
       const state = usePresentationStore.getState()
+      if (state.isAnimating && intent.type !== 'fullscreen') return
       if (intent.type === 'section') state.stepSection(intent.delta)
       if (intent.type === 'disc') {
         state.requestDisc(

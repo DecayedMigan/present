@@ -23,39 +23,44 @@ describe('presentation interface', () => {
   it('keeps semantic chapter content visible alongside the WebGL stage', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: '兰花草' })).toBeVisible()
-    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+    expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
+    expect(screen.getByText('台北不是我的家')).toBeVisible()
     expect(screen.getByTestId('scene-stage')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /选择鹿港小镇/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /选择兰花草/ })).toBeEnabled()
   })
 
   it('requests a disc from its selector and shows the committed chapter', () => {
     render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: /选择鹿港小镇/ }))
+    fireEvent.click(screen.getByRole('button', { name: /选择兰花草/ }))
 
     expect(usePresentationStore.getState()).toMatchObject({
       pendingDiscIndex: 1,
       isAnimating: true,
     })
     expect(screen.getByRole('region', { name: '当前唱片的三维展台' })).toHaveClass('is-expanded')
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+    expect(document.querySelector('.presentation-ui')).toHaveAttribute('inert')
+
+    act(() => usePresentationStore.getState().commitPendingDisc())
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument()
 
     act(() => {
       usePresentationStore.getState().commitPendingDisc()
       usePresentationStore.getState().finishTransition()
     })
-    expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: '兰花草' })).toBeVisible()
     expect(screen.getByRole('region', { name: '当前唱片的三维展台' })).not.toHaveClass('is-expanded')
-    expect(screen.getByText('台北不是我的家')).toBeVisible()
-    expect(screen.getByRole('button', { name: '暂停《鹿港小镇》' })).toBeVisible()
+    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+    expect(screen.getByRole('button', { name: '暂停《兰花草》' })).toBeVisible()
   })
 
   it('supports section keyboard navigation without trapping unrelated keys', () => {
     render(<App />)
     fireEvent.keyDown(window, { key: 'ArrowRight' })
-    expect(screen.getByText('从纸页走进合唱')).toBeVisible()
+    expect(screen.getByText('一座追赶未来的岛')).toBeVisible()
 
     fireEvent.keyDown(window, { key: 'ArrowLeft' })
-    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+    expect(screen.getByText('台北不是我的家')).toBeVisible()
   })
 
   it('exposes a fullscreen presentation control', () => {
@@ -73,7 +78,7 @@ describe('presentation interface', () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
     render(<App />)
 
-    fireEvent.click(screen.getByRole('button', { name: '播放《兰花草》' }))
+    fireEvent.click(screen.getByRole('button', { name: '播放《鹿港小镇》' }))
 
     expect(play).toHaveBeenCalledOnce()
     expect(screen.getByTestId('scene-stage')).toHaveAttribute('data-playing', 'true')

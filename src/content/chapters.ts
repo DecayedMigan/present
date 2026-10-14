@@ -23,7 +23,7 @@ export interface Chapter {
   sections: ChapterSection[]
 }
 
-export const chapters: Chapter[] = [
+const chapterContent: Chapter[] = [
   {
     id: 'orchid-grass',
     title: '兰花草',
@@ -127,3 +127,5 @@ export const chapters: Chapter[] = [
     ],
   },
 ]
+
+export const chapters: Chapter[] = [chapterContent[1], chapterContent[0], chapterContent[2]]
