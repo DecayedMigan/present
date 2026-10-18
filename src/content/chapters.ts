@@ -42,9 +42,9 @@ const chapterContent: Chapter[] = [
         detail: 'Political expression was restricted, but personal feelings could be sung.', layout: 'essay',
       },
       {
-        id: 'melody', title: 'Homesickness without naming home',
-        body: 'The song never mentions a hometown. Yet the tender voice and the flower that never opens create a space for longing. Listeners across regions—Taiwan, Hong Kong, Southeast Asia—filled that space with their own nostalgia for places, people, or times that won\'t return.',
-        detail: 'Sometimes homesickness arrives before you name where home is.', layout: 'essay',
+        id: 'melody', title: 'A melancholy that travels across oceans',
+        body: 'The song never mentions a hometown, yet it became widely known across Chinese-speaking regions—Taiwan, Hong Kong, Singapore, Malaysia. The tender voice and the flower that never opens carry an inherent sadness and nostalgia. Overseas Chinese communities embraced it precisely because it left space for anyone\'s longing: for a place, a person, or a time that won\'t return.',
+        detail: 'A song about waiting became a song about displacement.', layout: 'essay',
       },
       {
         id: 'afterlife', title: 'A melody waiting to be reborn',
@@ -76,9 +76,9 @@ const chapterContent: Chapter[] = [
         layout: 'essay',
       },
       {
-        id: 'return', title: 'From a specific place to unnamed longing',
-        body: 'Lukang Town names a concrete loss: the hometown, and Taipei where you can\'t belong. But before this song directly confronted urban migration, another song had already captured homesickness—without ever naming a place.',
-        detail: 'Next: 1979, before the exodus was fully articulated.', layout: 'credits',
+        id: 'return', title: 'Distance that train tickets cannot solve',
+        body: 'The song captures a distance that train tickets cannot solve: the weight of expectations from those you left behind, the modernization erasing the streets you remember, and the time that keeps moving forward whether you succeed or not.',
+        layout: 'quote',
       },
     ],
   },
@@ -95,9 +95,9 @@ const chapterContent: Chapter[] = [
     accentSoft: '#386e88',
     sections: [
       {
-        id: 'room-tone', title: 'Two old songs, one new struggle',
-        body: 'Soft Lipa\'s Nostalgia (2009) opens by sampling Orchid Grass and naming “Lukang Town” in its lyrics. The old melody enters a hip-hop beat; the 1980s place name becomes part of a 2000s migrant\'s memory. This is where three eras converge: 70s folk sentiment, 80s urban migration, and the new generation\'s struggle.',
-        detail: 'Sound from 1979. Place from 1982. Voice from 2009.', layout: 'essay',
+        id: 'room-tone', title: 'When two old songs meet the present',
+        body: 'Soft Lipa\'s Nostalgia (2009) samples Orchid Grass\'s melody and names “Lukang Town” in its lyrics. The 70s folk sentiment and 80s urban migration converge in a 2000s hip-hop track. But this isn\'t just a nostalgic remix—it\'s a bridge to the present. For today\'s college students leaving home for universities and careers, the fear remains: what if I don\'t make it?',
+        detail: 'Three eras, one persistent anxiety.', layout: 'essay',
       },
       {
         id: 'distance', title: 'Chasing dreams, accepting loneliness',
@@ -105,8 +105,8 @@ const chapterContent: Chapter[] = [
         detail: 'Political freedom expanded expression, but not emotional ease.', layout: 'essay',
       },
       {
-        id: 'loop', title: 'Three kinds of distance',
-        body: 'Across three decades and three songs, homesickness reveals its layered nature. You can board a train and reach your hometown—Taiwan is not large. But you cannot retrieve the time when your parents were young and the streets looked as you left them. And if you haven\'t "made it," you face a third distance: the shame of returning without proving your departure was worth it.',
+        id: 'loop', title: 'Three kinds of distance, one generation after another',
+        body: 'From the 1980s to today, the pattern repeats. College students leave home for opportunities, carrying the same fears: the pressure to succeed, the hometown changing in your absence, and the irreversible passage of time. You can board a train and reach your hometown—Taiwan is not large. But you cannot retrieve the moment before you left, and you cannot return empty-handed without facing the weight of expectations.',
         quote: 'No matter how small your homeland, there are places you cannot return to—whether in location, in time, or in dignity.', layout: 'quote',
       },
     ],
