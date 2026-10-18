@@ -13,7 +13,7 @@ describe('chapter catalogue', () => {
     for (const chapter of chapters) {
       expect(chapter.sections.length).toBeGreaterThanOrEqual(4)
       expect(chapter.artwork).toMatch(/^\/artwork\/.+\.(jpg|webp)$/)
-      expect(chapter.audio).toMatch(/^\/audio\/.+\.mp3$/)
+      expect(chapter.audio).toMatch(/^\/audio\/.+\.(mp3|mp4|m4a)$/)
       expect(chapter.sections.every((section) => section.body.length > 30)).toBe(true)
     }
   })

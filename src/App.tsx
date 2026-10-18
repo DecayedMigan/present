@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AudioPlayer } from './components/AudioPlayer'
 import { ChapterPanel } from './components/ChapterPanel'
 import { DiscSelector } from './components/DiscSelector'
@@ -16,6 +16,7 @@ export function App() {
   const reducedMotion = useReducedMotion()
   const chapter = chapters[currentDiscIndex]
   const [isPlaying, setIsPlaying] = useState(false)
+  const sceneAnchorRef = useRef<HTMLDivElement>(null)
   usePresentationKeyboard(reducedMotion)
 
   return (
@@ -24,22 +25,34 @@ export function App() {
       style={{
         '--accent': chapter.accent,
         '--accent-soft': chapter.accentSoft,
-        '--cover-image': `url("${chapter.artwork}")`,
       } as React.CSSProperties}
     >
-      <div className="cover-background" aria-hidden="true" />
+      <div className="cover-backgrounds" aria-hidden="true">
+        {chapters.map((item, index) => (
+          <div
+            key={item.id}
+            className={`cover-background${index === currentDiscIndex ? ' is-visible' : ''}`}
+            style={{ backgroundImage: `url("${item.artwork}")` }}
+          />
+        ))}
+      </div>
       <div className="presentation-ui" inert={isAnimating} aria-hidden={isAnimating || undefined}>
         <Masthead />
         <main className="presentation-main">
           <ChapterPanel chapter={chapter} />
         </main>
-        <DiscSelector reducedMotion={reducedMotion} />
       </div>
       <section className={`object-stage${isAnimating ? ' is-expanded' : ''}`} aria-label="当前唱片的三维展台">
         <SceneErrorBoundary>
-          <SceneStage reducedMotion={reducedMotion} isPlaying={isPlaying} />
+          <SceneStage reducedMotion={reducedMotion} isPlaying={isPlaying} anchorRef={sceneAnchorRef} />
         </SceneErrorBoundary>
-        <AudioPlayer chapter={chapter} onPlayingChange={setIsPlaying} />
+        <div className="player-sidebar">
+          <div className="scene-anchor" ref={sceneAnchorRef} aria-hidden="true" />
+          <AudioPlayer chapter={chapter} onPlayingChange={setIsPlaying} />
+          <div className="sidebar-selector" inert={isAnimating} aria-hidden={isAnimating || undefined}>
+            <DiscSelector reducedMotion={reducedMotion} />
+          </div>
+        </div>
       </section>
     </div>
   )

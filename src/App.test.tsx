@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { initialPresentationState, usePresentationStore } from './store/presentationStore'
@@ -24,7 +24,10 @@ describe('presentation interface', () => {
     render(<App />)
 
     expect(screen.getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
-    expect(screen.getByText('台北不是我的家')).toBeVisible()
+    expect(screen.getByText('经济起飞，也把人带离故乡')).toBeVisible()
+    const article = screen.getByRole('article')
+    expect(within(article).queryByRole('heading', { name: '鹿港小镇' })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('region', { name: '当前唱片的三维展台' })).getByRole('heading', { name: '鹿港小镇' })).toBeVisible()
     expect(screen.getByTestId('scene-stage')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /选择兰花草/ })).toBeEnabled()
   })
@@ -50,17 +53,17 @@ describe('presentation interface', () => {
     })
     expect(screen.getByRole('heading', { name: '兰花草' })).toBeVisible()
     expect(screen.getByRole('region', { name: '当前唱片的三维展台' })).not.toHaveClass('is-expanded')
-    expect(screen.getByText('一株未开的兰花草')).toBeVisible()
+    expect(screen.getByText('把时间拨回，民歌流行的七十年代')).toBeVisible()
     expect(screen.getByRole('button', { name: '暂停《兰花草》' })).toBeVisible()
   })
 
   it('supports section keyboard navigation without trapping unrelated keys', () => {
     render(<App />)
     fireEvent.keyDown(window, { key: 'ArrowRight' })
-    expect(screen.getByText('一座追赶未来的岛')).toBeVisible()
+    expect(screen.getByText('经济向前，政治开放尚未到来')).toBeVisible()
 
     fireEvent.keyDown(window, { key: 'ArrowLeft' })
-    expect(screen.getByText('台北不是我的家')).toBeVisible()
+    expect(screen.getByText('经济起飞，也把人带离故乡')).toBeVisible()
   })
 
   it('exposes a fullscreen presentation control', () => {

@@ -15,11 +15,7 @@ export function ChapterPanel({ chapter }: ChapterPanelProps) {
   return (
     <article className="chapter-panel" id="story" aria-live="polite">
       <div className="chapter-heading">
-        <h1>{chapter.title}</h1>
-        <p className="chapter-subtitle">{chapter.subtitle}</p>
-        <div className="chapter-meta">
-          <span>{chapter.artist}</span><span>{chapter.album}</span><span>{chapter.year}</span>
-        </div>
+        <h1>{chapter.subtitle}</h1>
       </div>
 
       <div className={`section-copy section-${section.layout}`} key={`${chapter.id}-${section.id}`}>
