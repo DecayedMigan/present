@@ -96,7 +96,7 @@ const chapterContent: Chapter[] = [
     sections: [
       {
         id: 'room-tone', title: 'When two old songs meet the present',
-        body: 'Soft Lipa\'s Nostalgia (2009) samples Orchid Grass\'s melody and names “Lukang Town” in its lyrics. The 70s folk sentiment and 80s urban migration converge in a 2000s hip-hop track. But this isn\'t just a nostalgic remix—it\'s a bridge to the present. For today\'s college students leaving home for universities and careers, the fear remains: what if I don\'t make it?',
+        body: 'Soft Lipa\'s Nostalgia (2009) samples Orchid Grass\'s melody and names “Lukang Town” in its lyrics. The 70s folk sentiment and 80s urban migration converge in a 2000s hip-hop track. But this isn\'t just a nostalgic remix—it\'s a bridge to the present. For today\'s college students or yound generations leaving home for universities and careers, the fear remains: what if I don\'t make it?',
         detail: 'Three eras, one persistent anxiety.', layout: 'essay',
       },
       {
@@ -106,7 +106,7 @@ const chapterContent: Chapter[] = [
       },
       {
         id: 'loop', title: 'Three kinds of distance, one generation after another',
-        body: 'From the 1980s to today, the pattern repeats. College students leave home for opportunities, carrying the same fears: the pressure to succeed, the hometown changing in your absence, and the irreversible passage of time. You can board a train and reach your hometown—Taiwan is not large. But you cannot retrieve the moment before you left, and you cannot return empty-handed without facing the weight of expectations.',
+        body: 'From the 1980s to today, the pattern repeats. Young people leave home for opportunities, carrying the same fears: the pressure to succeed, the hometown changing in your absence, and the irreversible passage of time. You can board a train and reach your hometown—Taiwan is not large. But you cannot retrieve the moment before you left, and you cannot return empty-handed without facing the weight of expectations.',
         quote: 'No matter how small your homeland, there are places you cannot return to—whether in location, in time, or in dignity.', layout: 'quote',
       },
     ],
