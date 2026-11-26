@@ -1,8 +1,4 @@
-export const instruments = [
-  ["kick","底鼓"], ["snare","军鼓"], ["closedHat","闭镲"],
-  ["openHat","开镲"], ["clap","拍手"], ["tom","嗵鼓"]
-];
-
+import { kitSounds } from "./kitSounds.js";
 const initial = {kick:0x0101, snare:0x1010, closedHat:0x5555};
 
 export function drumMachine(audition) {
@@ -18,7 +14,7 @@ export function drumMachine(audition) {
     grid.append(header);
     headers.push(header);
   }
-  for(const [id,name] of instruments){
+  for(const {id,name} of kitSounds){
     const pad=document.createElement("button");
     pad.textContent="▶ "+name;
     pad.setAttribute("aria-label","试听"+name);
@@ -41,7 +37,7 @@ export function drumMachine(audition) {
   }
   function restore(saved=initial){
     pattern={};
-    for(const [id] of instruments){
+    for(const {id} of kitSounds){
       pattern[id]=(saved?.[id] ?? 0) & 0xffff;
       cells.get(id).forEach((cell,i)=>cell.setAttribute("aria-pressed",String(Boolean(pattern[id] & (1<<i)))));
     }
@@ -51,7 +47,7 @@ export function drumMachine(audition) {
   return {
     restore, snapshot:()=>({...pattern}),
     trigger(step,time,hit){
-      for(const [id] of instruments)if(pattern[id] & (1<<step))hit(id,time);
+      for(const {id} of kitSounds)if(pattern[id] & (1<<step))hit(id,time);
     },
     highlight(step){
       if(step===previousStep)return;

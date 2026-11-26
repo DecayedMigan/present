@@ -40,10 +40,12 @@ const status = (msg) => ($("status").textContent = msg);
 let drumSolo=false;
 const drumEditor=drumMachine(async id=>{
   const token=epoch;
-  await audio.unlock();
+  try { await Promise.all([audio.unlock(),audio.prepareKit()]); }
+  catch(e){status(e.message);return}
   if(token===epoch)audio.kitHit(id);
 });
 function showDrumPanel(){
+  if($("drums").value!=="off")audio.prepareKit().catch(e=>status(e.message));
   $("drumPanel").hidden=$("drums").value!=="custom";
 }
 $("drums").onchange=()=>{
@@ -444,7 +446,8 @@ async function play(solo=false) {
   if (!loaded || (!solo && !line.length && $("drums").value!=="custom")) return status("请先把切片加入编排轨。");
   stop();
   const token = epoch;
-  await audio.unlock();
+  try { await Promise.all([audio.unlock(),$("drums").value==="off" ? undefined : audio.prepareKit()]); }
+  catch(e){status(e.message);return}
   if (token !== epoch) return;
   const tr = audio.transport;
   tr.bpm.value = +$("bpm").value || 90;
