@@ -1,3 +1,4 @@
+import { drumMachine } from "./drumMachine.js";
 import { sliceSource } from "./sliceSource.js";
 import { smoothJoins } from "./phraseJoins.js";
 import {
@@ -36,6 +37,21 @@ const refs = new Map();
 const refPlayer = new Audio();
 refPlayer.loop = true;
 const status = (msg) => ($("status").textContent = msg);
+let drumSolo=false;
+const drumEditor=drumMachine(async id=>{
+  const token=epoch;
+  await audio.unlock();
+  if(token===epoch)audio.kitHit(id);
+});
+function showDrumPanel(){
+  $("drumPanel").hidden=$("drums").value!=="custom";
+}
+$("drums").onchange=()=>{
+  if(drumSolo)stop();
+  showDrumPanel();
+  drumEditor.highlight(-1);
+};
+$("previewDrums").onclick=()=>drumSolo?stop():play(true);
 let range = [0, 0];
 let editingId = null;
 let continuing = false, lastCutId = null;
@@ -54,6 +70,9 @@ const editor = waveform((a, b, position = a) => {
 function stopPlaybackExceptOriginal() {
   epoch++;
   playing = false;
+  drumSolo=false;
+  drumEditor.highlight(-1);
+  $("previewDrums").textContent="▶ 单听鼓组";
   rail.cursor();
   audio.transport.stop();
   audio.transport.cancel();
@@ -400,6 +419,8 @@ async function load(id, file, record) {
         if (["volume", "beatvol", "filter"].includes(id)) $(id).oninput();
       }
     }
+    drumEditor.restore(record?.drumPattern);
+    showDrumPanel();
     $("tail").value = record?.tail || 0;
     rail.setLaneCount(record?.laneCount ?? 4);
     line = record?.clips
@@ -419,8 +440,8 @@ async function load(id, file, record) {
     if (ticket === revision) status("载入失败 · " + e.message);
   }
 }
-async function play() {
-  if (!loaded || !line.length) return status("请先把切片加入编排轨。");
+async function play(solo=false) {
+  if (!loaded || (!solo && !line.length && $("drums").value!=="custom")) return status("请先把切片加入编排轨。");
   stop();
   const token = epoch;
   await audio.unlock();
@@ -428,10 +449,11 @@ async function play() {
   const tr = audio.transport;
   tr.bpm.value = +$("bpm").value || 90;
   const beat = secondsPerBeat();
-  const offset = (lastBeat(line, bank) + Number($("tail").value)) * beat;
-  const from = rail.startBeat * beat;
+  const drumsOnly=solo || !line.length;
+  const offset = drumsOnly ? 4*beat : (lastBeat(line, bank) + Number($("tail").value)) * beat;
+  const from = drumsOnly ? 0 : rail.startBeat * beat;
   if (from >= offset) return status("已到编排结尾，请点击更早的位置播放。");
-  const clips = line.map((c) => {
+  const clips = (drumsOnly ? [] : line).map((c) => {
     const s = {
       ...bank.find((s) => s.id === c.sliceId),
       start: c.in,
@@ -472,7 +494,8 @@ async function play() {
   function frame() {
     if (token !== epoch) return;
     const t = tr.seconds;
-    rail.cursor(t / beat);
+    if(!solo)rail.cursor(t / beat);
+    drumEditor.highlight($("drums").value==="custom" ? Math.floor(t*4/beat)%16 : -1);
     let current;
     for (const clip of clips) {
       const active = t >= clip.start && t < clip.end;
@@ -486,7 +509,7 @@ async function play() {
     requestAnimationFrame(frame);
   }
   tr.loopEnd = offset;
-  tr.loop = $("loop").checked;
+  tr.loop = solo || $("loop").checked;
   if (!tr.loop)
     tr.schedule(
       (time) =>
@@ -497,11 +520,17 @@ async function play() {
     );
 
   tr.scheduleRepeat(
-    (time) => audio.drum(Math.round(tr.getTicksAtTime(time) / (tr.PPQ / 4)) % 16, time, $("drums").value),
+    time=>{
+      const step=Math.round(tr.getTicksAtTime(time)/(tr.PPQ/4))%16;
+      if($("drums").value==="custom")drumEditor.trigger(step,time,audio.kitHit);
+      else audio.drum(step,time,$("drums").value);
+    },
     "16n",
   );
   playing = true;
-  $("play").textContent = "■ 停止";
+  drumSolo=solo;
+  if(solo)$("previewDrums").textContent="■ 停止单听";
+  else $("play").textContent = "■ 停止";
   const when = getContext().now();
   // Transport schedules events on its tick grid. Resume only clips whose
   // start tick is behind the seek tick, so boundary hits sound exactly once.
@@ -555,6 +584,7 @@ $("savePreset").onclick = async () => {
     laneCount:rail.laneCount,
     tail: Number($("tail").value),
     mix: readMix(),
+    drumPattern: drumEditor.snapshot(),
     savedAt: Date.now(),
   };
   try {
@@ -603,7 +633,7 @@ $("add").onclick = () => {
   });
 };
 $("clear").onclick = () => edit(() => (line = []));
-$("play").onclick = () => (playing ? stop() : play());
+$("play").onclick = () => (playing && !drumSolo ? stop() : play());
 $("loop").onchange = stop;
 $("bpm").onchange = () => {
   stop();

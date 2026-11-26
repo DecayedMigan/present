@@ -30,6 +30,8 @@ export function setAudio(decoded) {
   buffer = decoded;
 }
 export function silence() {
+  for (const player of drumVoices) player.dispose();
+  drumVoices.clear();
   for (const { player, gain } of voices) {
     player.dispose();
     gain.dispose();
@@ -103,4 +105,47 @@ export function drum(step, time, style) {
   if (step % 8 === 4) snare.triggerAttackRelease(0.09, time);
   if (step === 0 || step === (style === "boombap" ? 10 : 7))
     kick.triggerAttackRelease("C1", 0.11, time);
+}
+
+// Short mono one-shots are synthesized locally and cached after the first hit.
+const kitBuffers = new Map();
+function kitBuffer(id) {
+  if (kitBuffers.has(id)) return kitBuffers.get(id);
+  const rate = Tone.getContext().sampleRate;
+  const lengths = {kick:.4, tom:.46, snare:.24, clap:.26, closedHat:.08, openHat:.42};
+  const out = Tone.getContext().createBuffer(1, Math.ceil(rate*lengths[id]), rate);
+  const samples = out.getChannelData(0);
+  let phase=0, low=0, high=0;
+  for (let i=0;i<samples.length;i++) {
+    const t=i/rate;
+    const noise=Math.random()*2-1;
+    low += (1-Math.exp(-2*Math.PI*1400/rate))*(noise-low);
+    high += (1-Math.exp(-2*Math.PI*6500/rate))*(noise-high);
+    let value;
+    if (id==="kick" || id==="tom") {
+      const tom=id==="tom";
+      phase+=2*Math.PI*((tom ? 112 : 48) + (tom ? 78 : 128)*Math.exp(-t/.025))/rate;
+      value=(Math.sin(phase)+(tom ? 0.23*Math.sin(phase*1.53) : 0))*Math.exp(-t/(tom ? 0.105 : 0.083));
+    } else if (id==="snare") {
+      value=.7*(noise-low)*Math.exp(-t/.046)+.34*Math.sin(2*Math.PI*185*t)*Math.exp(-t/.034);
+    } else if (id==="clap") {
+      const burst=t<.034?Math.exp(-(t%.011)/.003):Math.exp(-(t-.034)/.045);
+      value=1.5*(high-low)*burst;
+    } else {
+      value=.65*(noise-high)*Math.exp(-t/(id === "openHat" ? 0.085 : 0.015));
+    }
+    samples[i]=value*Math.min(1,t/.001,(samples.length-i)/(rate*.006));
+  }
+  kitBuffers.set(id,out);
+  return out;
+}
+
+const drumVoices = new Set();
+export function kitHit(id,time=Tone.now()){
+  const player=new Tone.ToneBufferSource({url:kitBuffer(id),onended:()=>{
+    drumVoices.delete(player);
+    player.dispose();
+  }}).connect(beatvol);
+  drumVoices.add(player);
+  player.start(time);
 }

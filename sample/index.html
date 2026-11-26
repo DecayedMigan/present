@@ -107,7 +107,7 @@
             >鼓组<select id="drums">
               <option value="off">关闭</option>
               <option value="boombap">Boom-Bap</option>
-              <option value="jazzhop">Jazz-Hop</option>
+              <option value="jazzhop">Jazz-Hop</option><option value="custom">自制鼓组</option>
             </select></label
           ><label class="knob"
             >Lo-Fi <i aria-hidden="true"></i><output id="cutoff">20 kHz</output
@@ -134,6 +134,11 @@
               max="0"
               value="-14"
           /></label>
+        </div>
+      <div id="drumPanel" hidden>
+          <div class="bar"><h3>自制鼓组</h3><small>每格十六分音符 · 四拍循环</small></div>
+          <div class="drum-scroll"><div id="drumGrid" aria-label="鼓组步进编辑器"></div></div>
+          <div class="controls"><button id="previewDrums">▶ 单听鼓组</button><button id="clearDrums">清空节奏</button></div>
         </div>
       </section>
     </div>

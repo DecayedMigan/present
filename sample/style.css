@@ -323,3 +323,12 @@ footer b {
 #snapGuide{position:absolute;inset-block:0;width:2px;pointer-events:none;background:#a1ecc7;z-index:3}
 
 .present-link { color: var(--gold); text-underline-offset: .25em; }
+
+#drumPanel{margin-top:16px}
+.drum-scroll{overflow-x:auto;margin:8px 0 12px}
+#drumGrid{display:grid;grid-template-columns:72px repeat(16,minmax(21px,1fr));gap:4px;align-items:center;min-width:510px}
+.step-number{font:12px monospace;text-align:center;color:#c5c9b8}
+.step-number.current-step{color:#161914;background:var(--gold);border-radius:3px}
+#drumGrid .drum-step{height:27px;background:#343a31;padding:0}
+#drumGrid .drum-step:nth-child(17n+2),#drumGrid .drum-step:nth-child(17n+6),#drumGrid .drum-step:nth-child(17n+10),#drumGrid .drum-step:nth-child(17n+14){border-left:2px solid #aeae98}
+#drumGrid .drum-step[aria-pressed=true]{background:var(--gold);border-color:#dfac59}
