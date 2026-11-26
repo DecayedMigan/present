@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+  <base href="%BASE_URL%sample/">
+  <link rel="icon" href="data:," />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>采样工作台 · 台湾 Hip-Hop</title
+  ><link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+  <header>
+    <div class="brand"><i>▥</i><strong>采样工作台</strong></div>
+    <a class="present-link" href="../">← 返回留声之间</a>
+  </header>
+  <main>
+    <nav>
+      <div id="tabs">
+        <button data-track="qingshunv">轻熟女 27</button
+        ><button data-track="xiaoxiong">关于小熊</button>
+      </div>
+      <div>
+        <label class="file"
+          >↑ 本地音频<input
+            id="upload"
+            type="file"
+            accept=".mp3,.wav,.ogg" /></label
+        ><small>仅在本地浏览器处理，不上传云端</small>
+      </div>
+    </nav>
+    <section>
+      <div class="bar">
+        <div>
+          <small>SAMPLE EDITOR</small>
+          <h1 id="title">载入音频…</h1>
+        </div>
+        <div>
+          <input id="presetName" aria-label="预设名称" placeholder="预设名称" maxlength="60"><button id="savePreset" disabled>保存制作人预设</button><select id="saved" aria-label="已保存的制作人预设"><option value="">载入已存预设…</option></select><button id="preset">↺ 内置预设</button
+          ><button id="compare">A/B 成品对照</button
+          ><input type="file" id="ref" accept=".mp3,.wav,.ogg" hidden />
+        </div>
+      </div>
+      <div class="original"><strong>原始音频</strong><button id="original" disabled>▶ 播放选区</button>
+          <button id="whole" disabled>选择全曲</button>
+          <span id="position">0.000 s</span></div>
+      <small>单击波形定位，拖选范围试听</small><div class="screen">
+        <div id="wave"></div>
+        <div class="ruler"><span>0.000 s</span><span id="length"></span></div>
+      </div>
+      <div class="bar controls">
+        <label
+          >缩放
+          <input id="zoom" type="range" min="1" max="1200" value="1" /></label
+        ><label
+          >起点 <input id="start" type="number" step=".001" min="0" /></label
+        ><label>终点 <input id="end" type="number" step=".001" min="0" /></label
+        ><button class="hot" id="add">＋ 加入素材库</button>
+        <button id="continueSlice" disabled>从上一段终点继续</button>
+      </div>
+      <div id="sliceEdit" hidden>
+        <strong id="editTitle"></strong>
+        <button class="hot" id="applySlice">应用到素材</button>
+        <button id="cancelSlice">取消编辑</button>
+      </div>
+    </section>
+    <section>
+      <div class="bar">
+        <h2>切片素材库</h2>
+        <small>Q W E R　/　A S D F</small>
+      </div>
+      <div id="bank"></div>
+    </section>
+    <div class="lower">
+      <section>
+        <div class="bar">
+          <h2>编排轨</h2><small>Shift 或 Ctrl/⌘ 多选，拖动片段中央可整组平移，拖动两端可裁剪</small>
+          <button id="clear">清空</button>
+        </div>
+        <div class="controls tools">
+          <label>素材加入<select id="targetLane"></select></label><button id="addLane">＋ 音轨</button><label>拍点吸附<select id="snap"><option value="1">1 拍</option><option value=".5">半拍</option><option value=".25" selected>¼ 拍</option><option value="0">自由</option></select></label>
+          <label title="靠近同轨或相邻轨片段的首尾时对齐"><input id="edgeSnap" type="checkbox" checked>首尾吸附</label>
+          <label>轨道缩放<input type="range" id="scale" min="24" max="160" value="64"></label>
+          <label>尾部空拍<input id="tail" type="number" step=".25" min="0" value="0"></label>
+        </div>
+        <div id="trackScroll"><div id="trackCanvas" tabindex="0" aria-label="编排时间轴"><div id="ticks" title="点击设置播放起点"></div><div id="line"></div><i id="head" hidden></i><i id="snapGuide" hidden></i></div></div>
+        <div class="controls inspector"><strong id="clipName">选择片段</strong>
+          <label>位置（拍）<input id="beat" type="number" min="0" step=".001"></label>
+          <label>入点（秒）<input id="trimIn" type="number" min="0" step=".001"></label>
+          <label>出点（秒）<input id="trimOut" type="number" min="0" step=".001"></label>
+          <button id="split">在播放头切开</button><button id="duplicate">复制片段</button><button id="remove">删除片段</button></div>
+        <div class="controls">
+          <button id="play" class="hot">▶ 播放</button
+          ><label><input id="loop" type="checkbox" checked /> Loop</label
+          ><label
+            >BPM <input id="bpm" type="number" min="30" max="300" step=".1"
+          /></label>
+        </div>
+      </section>
+      <section>
+        <h2>混音台</h2>
+        <div class="mix">
+          <label
+            >鼓组<select id="drums">
+              <option value="off">关闭</option>
+              <option value="boombap">Boom-Bap</option>
+              <option value="jazzhop">Jazz-Hop</option>
+            </select></label
+          ><label class="knob"
+            >Lo-Fi <i aria-hidden="true"></i><output id="cutoff">20 kHz</output
+            ><input
+              title="低通截止频率"
+              aria-label="Lo-Fi 截止频率"
+              type="range"
+              id="filter"
+              min="500"
+              max="20000"
+              value="20000" /></label
+          ><label
+            >采样音量<input
+              id="volume"
+              type="range"
+              min="-60"
+              max="0"
+              value="-6" /></label
+          ><label
+            >鼓组音量<input
+              id="beatvol"
+              type="range"
+              min="-60"
+              max="0"
+              value="-14"
+          /></label>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <b>文化档案</b>
+      <p id="context"></p>
+    </footer>
+    <output id="status" role="status"></output>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body></html>

@@ -1,0 +1,67 @@
+{
+  "qingshunv": {
+    "title": "轻熟女 27",
+    "audioUrl": "audio/samples/qingshunv_inst.mp3",
+    "referenceUrl": null,
+    "drumStyle": "boombap",
+    "culturalContext": "2010 年代的台北都市叙事里，《我只在乎你》的旋律唤起跨世代的听歌记忆。试着重复短句，再把尾音移低，听熟悉的抒情旋律如何改变重音。",
+    "bpm": 69.8,
+    "excerptStart": 12,
+    "originalUrl": "audio/originals/qingshunv.mp3",
+    "producerUrl": "data/qingshunv-producer.json"
+  },
+  "xiaoxiong": {
+    "title": "关于小熊",
+    "audioUrl": "audio/samples/xiaoxiong_inst.mp3",
+    "referenceUrl": null,
+    "drumStyle": "jazzhop",
+    "culturalContext": "2009 年的《关于小熊》把爵士音色带入台湾轻饶舌的私密叙事。留意 Ben Webster 乐句里的呼吸与停顿，听它们在循环中怎样为说唱留出空间。",
+    "presetSlices": [
+      {
+        "id": "s0",
+        "name": "引子",
+        "key": "Q",
+        "start": 0,
+        "end": 1.173,
+        "pitch": 0,
+        "speed": 1
+      },
+      {
+        "id": "s1",
+        "name": "主句",
+        "key": "W",
+        "start": 1.173,
+        "end": 2.194,
+        "pitch": 0,
+        "speed": 1
+      },
+      {
+        "id": "s2",
+        "name": "转折",
+        "key": "E",
+        "start": 2.194,
+        "end": 3.216,
+        "pitch": -2,
+        "speed": 0.95
+      },
+      {
+        "id": "s3",
+        "name": "尾奏",
+        "key": "R",
+        "start": 3.216,
+        "end": 4.795,
+        "pitch": 2,
+        "speed": 1.05
+      }
+    ],
+    "presetTimeline": [
+      "s0",
+      "s1",
+      "s1",
+      "s3"
+    ],
+    "bpm": 117.5,
+    "excerptStart": 12,
+    "originalUrl": "audio/originals/xiaoxiong.mp3"
+  }
+}
