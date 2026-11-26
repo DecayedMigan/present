@@ -40,7 +40,7 @@ export function waveform(onSelect) {
     return best / rate;
   }
   function bounds(a, b) {
-    a = anchor ?? snap(a);
+    a = anchor ?? (a <= 0 ? 0 : snap(a));
     if (b <= a) return null;
     b = b >= decoded.duration ? decoded.duration : snap(b);
     if (b <= a) return null;

@@ -1,3 +1,4 @@
+import { sliceSource } from "./sliceSource.js";
 import { smoothJoins } from "./phraseJoins.js";
 import {
   timeline,
@@ -86,12 +87,63 @@ $("original").onclick = async () => {
     if (e.name !== "AbortError") status("原音播放失败 · " + e.message);
   }
 };
+let fullSource, sourcePath=[], viewOffset=0, viewVersion=0, renameId=null;
+function updateSourceLabel(){
+  $("sourceLabel").textContent=["原始音频",...sourcePath.map(item=>bank.find(s=>s.id===item.id)?.name ?? item.name)].join(" › ");
+  $("backSource").hidden=!sourcePath.length;
+  $("rootSource").hidden=sourcePath.length<2;
+  $("whole").textContent=sourcePath.length?"选择整段":"选择全曲";
+}
+async function showSource(path) {
+  if (!fullSource) return false;
+  const version=++viewVersion;
+  stop(); endContinuation(); editingId=null; lastCutId=null; loaded=false;
+  $("whole").disabled=$("original").disabled=true;
+  try {
+    const item=path.at(-1);
+    const view=item ? sliceSource(fullSource.buffer,item.start,item.end,getContext()) : fullSource;
+    const {buffer,blob}=view;
+    await editor.wave.loadBlob(blob,Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i)),buffer.duration);
+    if(version!==viewVersion)return false;
+    sourcePath=path;viewOffset=view.offset;editor.init(buffer);
+    editor.show(0,buffer.duration);$("length").textContent=buffer.duration.toFixed(3)+" s";
+    loaded=true;$("whole").disabled=$("original").disabled=false;
+    render();$("original").scrollIntoView({block:"center"});
+    return true;
+  }catch(e){if(version===viewVersion)status("采样源载入失败 · "+e.message);return false}
+}
+$("backSource").onclick=()=>showSource(sourcePath.slice(0,-1));
+$("rootSource").onclick=()=>showSource([]);
+function enterSource(s){
+  if(!loaded)return;
+  const parent=sourcePath.at(-1);
+  if(parent?.id===s.id)return;
+  const path=parent && s.start>=parent.start && s.end<=parent.end ? sourcePath : [];
+  showSource([...path,{id:s.id,name:s.name,start:s.start,end:s.end}]);
+}
+function highlightSlice(s){
+  if(!s)return editor.highlight(null);
+  const start=Math.max(0,s.start-viewOffset),end=Math.min(editor.wave.getDuration(),s.end-viewOffset);
+  editor.highlight(end>start?{start,end}:null);
+}
+function renameSlice(s){
+  renameId=s.id;
+  $("sliceName").value=s.name;
+  $("renameDialog").returnValue="";
+  $("renameDialog").showModal();$("sliceName").select();
+}
+$("renameDialog").onclose=()=>{
+  const s=bank.find(s=>s.id===renameId),name=$("sliceName").value.trim();
+  if(s && name && $("renameDialog").returnValue==="save")edit(()=>s.name=name);
+  renameId=null;
+};
 function previousCut() {
-  return bank.find(s=>s.id===lastCutId) ?? bank.at(-1);
+  const candidates=bank.filter(s=>s.start>=viewOffset && s.end<=viewOffset+editor.wave.getDuration()+1e-7);
+  return candidates.find(s=>s.id===lastCutId) ?? candidates.at(-1);
 }
 function updateContinueButton() {
   const cut=previousCut();
-  $("continueSlice").disabled=!loaded || !cut || cut.end + .001 >= editor.wave.getDuration();
+  $("continueSlice").disabled=!loaded || !cut || cut.end - viewOffset + .001 >= editor.wave.getDuration();
   $("continueSlice").hidden=Boolean(editingId);
   $("continueSlice").textContent=continuing ? "退出接续" : "从上一段终点继续";
   $("start").readOnly=continuing;
@@ -107,11 +159,12 @@ $("continueSlice").onclick=()=>{
   if(!cut)return;
   stop();
   continuing=true;
-  editor.setAnchor(cut.end);
-  const end=Math.min(editor.wave.getDuration(),cut.end+Math.max(.012,cut.end-cut.start));
-  const pair=editor.bounds(cut.end,end) ?? [cut.end,end];
+  const start=cut.end-viewOffset;
+  editor.setAnchor(start);
+  const end=Math.min(editor.wave.getDuration(),start+Math.max(.012,cut.end-cut.start));
+  const pair=editor.bounds(start,end) ?? [start,end];
   editor.show(...pair);
-  editor.wave.setScrollTime(Math.max(0,cut.end-.1*editor.wave.getWidth()/Number($("zoom").value)));
+  editor.wave.setScrollTime(Math.max(0,start-.1*editor.wave.getWidth()/Number($("zoom").value)));
   updateContinueButton();
   status("起点已接上上一段终点。点击波形或输入终点，再加入素材库。");
 };
@@ -154,7 +207,7 @@ async function preview(s) {
   await audio.unlock();
   if (token !== epoch) return;
   audio.sound(s);
-  editor.highlight(s);
+  highlightSlice(s);
   setTimeout(
     () => {
       if (token === epoch) editor.highlight(null);
@@ -162,7 +215,8 @@ async function preview(s) {
     (1000 * (s.end - s.start)) / s.speed,
   );
 }
-function locateSlice(s) {
+async function locateSlice(s) {
+  if(!loaded || (sourcePath.length && !(await showSource([]))))return;
   stop();
   endContinuation();
   editingId = s.id;
@@ -203,6 +257,7 @@ $("applySlice").onclick = () => {
   status("已更新「"+s.name+"」；点击保存制作人预设可保留此次修改。");
 };
 function render() {
+  updateSourceLabel();
   const editing = bank.find(s => s.id === editingId);
   if (!editing) editingId = null;
   updateContinueButton();
@@ -220,6 +275,8 @@ function render() {
       const actions = document.createElement("div");
       actions.className = "actions";
       actions.append(
+        button("改名", () => renameSlice(s)),
+        button("作为采样源", () => enterSource(s)),
         button("定位并编辑", () => locateSlice(s)),
         button("复制", () =>
           edit(() =>
@@ -253,6 +310,7 @@ async function load(id, file, record) {
     record = savedRecords.find(r => r.track === id) ?? producer;
   }
   const ticket = ++revision;
+  viewVersion++;fullSource=null;sourcePath=[];viewOffset=0;
   loaded = false;
   lastCutId=null;
   endContinuation();
@@ -319,6 +377,7 @@ async function load(id, file, record) {
       decoded.duration,
     );
     if (ticket !== revision) return;
+    fullSource={buffer:decoded,blob,offset:0};
     audio.setAudio(decoded);
     editor.init(decoded);
     bank = record ? structuredClone(record.bank) : structuredClone(source.presetSlices).map((s) => {
@@ -405,7 +464,7 @@ async function play() {
       laneTails.set(clip.lane,phrase);
     }
   }
-  smoothJoins(phrases, editor.wave.getDuration());
+  smoothJoins(phrases, fullSource.buffer.duration);
   for (const phrase of phrases) {
     tr.schedule(time=>audio.sound(phrase.s,time,phrase),phrase.playStart ?? phrase.start);
   }
@@ -421,7 +480,7 @@ async function play() {
       if (active && (!current || current.start <= clip.start)) current = clip;
     }
     if (current !== last) {
-      editor.highlight(current?.s);
+      highlightSlice(current?.s);
       last = current;
     }
     requestAnimationFrame(frame);
@@ -524,7 +583,7 @@ function selected() {
   const a = +$("start").value,
     b = +$("end").value;
   if (a < 0 || b > editor.wave.getDuration() + 0.001 || b <= a) return;
-  if (continuing && $("end").value === range[1].toFixed(3)) return [...range];
+  if ($("start").value === range[0].toFixed(3) && $("end").value === range[1].toFixed(3)) return [...range];
   return editor.bounds(a, b);
 }
 for (const id of ["start", "end"])
@@ -537,7 +596,7 @@ $("add").onclick = () => {
   if (!pair) return status("请设置有效的起止时间。");
   const id=crypto.randomUUID();
   edit(() => {
-    bank.push({id,name:"切片 "+(bank.length+1),start:pair[0],end:pair[1],speed:1,pitch:0});
+    bank.push({id,name:"切片 "+(bank.length+1),start:viewOffset+pair[0],end:Math.min(sourcePath.at(-1)?.end ?? fullSource.buffer.duration,viewOffset+pair[1]),speed:1,pitch:0});
     lastCutId=id;
     endContinuation();
     editor.show(...pair);

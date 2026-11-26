@@ -41,7 +41,8 @@
           ><input type="file" id="ref" accept=".mp3,.wav,.ogg" hidden />
         </div>
       </div>
-      <div class="original"><strong>原始音频</strong><button id="original" disabled>▶ 播放选区</button>
+      <div class="original"><strong id="sourceLabel">原始音频</strong>
+          <button id="backSource" hidden>上一级</button><button id="rootSource" hidden>返回原曲</button><button id="original" disabled>▶ 播放选区</button>
           <button id="whole" disabled>选择全曲</button>
           <span id="position">0.000 s</span></div>
       <small>单击波形定位，拖选范围试听</small><div class="screen">
@@ -70,6 +71,8 @@
         <small>Q W E R　/　A S D F</small>
       </div>
       <div id="bank"></div>
+      <dialog id="renameDialog"><form method="dialog"><label>素材名称 <input id="sliceName" required maxlength="80"></label>
+        <button value="save">保存名称</button><button value="cancel" formnovalidate>取消</button></form></dialog>
     </section>
     <div class="lower">
       <section>
