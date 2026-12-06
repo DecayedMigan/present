@@ -74,6 +74,6 @@
   "whiteDress": {
     "openReconstruction": true,
     "reconstructionUrl": "data/white-dress-reconstruction.json",
-    "culturalContext": "前奏的两轮主采样，取自 The Emotions 的《I Could Never Be Happy》。"
+    "culturalContext": "全曲伴奏编排。使用 The Emotions 的原曲切片，并独立重建鼓、低音、吉他、键盘和和声。"
   }
 }

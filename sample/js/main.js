@@ -190,8 +190,11 @@ function enterSource(s){
   const path=parent && s.start>=parent.start && s.end<=parent.end ? sourcePath : [];
   showSource([...path,{id:s.id,name:s.name,start:s.start,end:s.end}]);
 }
+function onSourceWaveform(slice) {
+  return slice && !slice.drum && !slice.stem && slice.source!=="replayed-notes";
+}
 function highlightSlice(s){
-  if(!s || s.drum || s.stem)return editor.highlight(null);
+  if(!onSourceWaveform(s))return editor.highlight(null);
   const start=Math.max(0,s.start-viewOffset),end=Math.min(editor.wave.getDuration(),s.end-viewOffset);
   editor.highlight(end>start?{start,end}:null);
 }
@@ -207,7 +210,8 @@ $("renameDialog").onclose=()=>{
   renameId=null;
 };
 function previousCut() {
-  const candidates=bank.filter(s=>s.start>=viewOffset && s.end<=viewOffset+editor.wave.getDuration()+1e-7);
+  const candidates=bank.filter(s=>onSourceWaveform(s) &&
+    s.start>=viewOffset && s.end<=viewOffset+editor.wave.getDuration()+1e-7);
   return candidates.find(s=>s.id===lastCutId) ?? candidates.at(-1);
 }
 function updateContinueButton() {
@@ -353,7 +357,7 @@ function render() {
       actions.className = "actions";
       actions.append(
         button("改名", () => renameSlice(s)),
-        ...(!s.drum && !s.stem ? [button("作为采样源", () => enterSource(s)),
+        ...(onSourceWaveform(s) ? [button("作为采样源", () => enterSource(s)),
         button("定位并编辑", () => locateSlice(s))] : []),
         button("复制", () =>
           edit(() =>
@@ -390,7 +394,7 @@ async function load(id, file, record) {
   if (record?.reconstruction && record.clips && isAutomaticDraft(record)) {
     const sourceBank=record.bank.filter(slice=>!slice.stem);
     const ids=new Set(sourceBank.map(slice=>slice.id));
-    const auxiliary=(record.auxiliary ?? []).filter(asset=>["backing","verified-piano","verified-other"].includes(asset.kind));
+    const auxiliary=(record.auxiliary ?? []).filter(asset=>["backing","verified-piano","verified-other","replayed-notes"].includes(asset.kind));
     record={...record,bank:sourceBank,clips:record.clips.filter(clip=>ids.has(clip.sliceId)),auxiliary,introFile:undefined};
   }
   const ticket = ++revision;
@@ -564,11 +568,13 @@ async function play(solo=false) {
   const from = drumsOnly ? 0 : rail.startBeat * beat;
   if (from >= offset) return status("已到编排结尾，请点击更早的位置播放。");
   const clips = (drumsOnly ? [] : line).map((c) => {
+    const original=bank.find(s=>s.id===c.sliceId);
     const s = {
-      ...bank.find((s) => s.id === c.sliceId),
+      ...original,
       start: c.in,
       end: c.out,
       velocity: c.velocity,
+      gain:c.gain ?? original.gain,
     };
     const start = c.beat * beat;
 
@@ -612,7 +618,7 @@ async function play(solo=false) {
     for (const clip of clips) {
       const active = t >= clip.start && t < clip.end;
       clip.node.classList.toggle("lit", active);
-      if (active && !clip.s.drum && !clip.s.stem && (!current || current.start <= clip.start)) current = clip;
+      if (active && onSourceWaveform(clip.s) && (!current || current.start <= clip.start)) current = clip;
     }
     if (current !== last) {
       highlightSlice(current?.s);
