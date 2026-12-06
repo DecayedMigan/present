@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     target: 'es2022',
-    rollupOptions: { input: ['index.html', 'sample/index.html'] },
+    rollupOptions: { input: ['index.html', 'sample/index.html', 'slides/index.html'] },
   },
   test: {
     environment: 'jsdom',

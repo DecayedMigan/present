@@ -17,6 +17,8 @@ import * as audio from "./audioEngine.js";
 import { waveform } from "./waveformManager.js";
 const $ = (id) => document.getElementById(id);
 const keys = "QWERASDF";
+const inSlides = window.parent !== window && new URLSearchParams(location.search).get("view") === "slides";
+document.documentElement.classList.toggle("in-slides", inSlides);
 const tracks = await (await fetch("data/presets.json")).json();
 const producer = await (await fetch(tracks.qingshunv.producerUrl)).json();
 const publishedPresets = (await Promise.allSettled(Object.entries(tracks)
@@ -134,7 +136,7 @@ const editor = waveform((a, b, position = a) => {
   }
   $("start").value = a.toFixed(3);
   $("end").value = b.toFixed(3);
-});
+}, inSlides ? 104 : 132);
 function stopPlaybackExceptOriginal() {
   epoch++;
   playing = false;
@@ -953,18 +955,39 @@ try {
 } catch (e) {
   status("预设存储不可用 · " + e.message);
 }
-const latest = savedRecords.find(record=>!isAutomaticDraft(record));
-load(latest?.track || "qingshunv", latest?.file, latest);
-void (async()=>{
-  const updates=["hotdog","bear"].map(async identity=>{
-    const current=savedRecords.find(record=>record.key==="auto-rebuild:"+identity);
-    const pending=await localFinalDraft(identity,current);
-    if (!pending) return;
-    const draft=pending===current ? current
-      : createReconstruction(pending.matches,pending.reference,pending.target,pending.options);
-    await savePreset(draft,{finalDemo:true,migrating:true,producer});
+if (inSlides) {
+  const sections = ["waveformSection", "waveformSection", "librarySection", "timelineSection", "timelineSection"];
+  window.addEventListener("keydown", event => {
+    const direction = {PageDown:1, PageUp:-1, ArrowRight:1, ArrowLeft:-1}[event.key];
+    if (direction !== 1 && direction !== -1) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+        target?.closest("input, select, textarea, [contenteditable], dialog") ||
+        (event.key.startsWith("Arrow") && target?.closest("#trackCanvas"))) return;
+    event.preventDefault();
+    window.parent.postMessage({type:"sampler:presentation-turn",direction}, location.origin);
   });
-  const results=await Promise.allSettled(updates);
-  for (const result of results) if (result.status==="rejected") console.warn("本机重建预设更新失败",result.reason);
-  await refreshSaved();
-})();
+  window.addEventListener("message", event => {
+    if (event.source !== window.parent || event.origin !== location.origin) return;
+    if (event.data?.type === "slides:pause") stop();
+    if (event.data?.type === "slides:step") $(sections[event.data.step])?.scrollIntoView({block:"start"});
+  });
+  await load("qingshunv");
+  window.parent.postMessage({type:loaded ? "sampler:presentation-ready" : "sampler:presentation-error"}, location.origin);
+} else {
+  const latest = savedRecords.find(record=>!isAutomaticDraft(record));
+  load(latest?.track || "qingshunv", latest?.file, latest);
+  void (async()=>{
+    const updates=["hotdog","bear"].map(async identity=>{
+      const current=savedRecords.find(record=>record.key==="auto-rebuild:"+identity);
+      const pending=await localFinalDraft(identity,current);
+      if (!pending) return;
+      const draft=pending===current ? current
+        : createReconstruction(pending.matches,pending.reference,pending.target,pending.options);
+      await savePreset(draft,{finalDemo:true,migrating:true,producer});
+    });
+    const results=await Promise.allSettled(updates);
+    for (const result of results) if (result.status==="rejected") console.warn("本机重建预设更新失败",result.reason);
+    await refreshSaved();
+  })();
+}

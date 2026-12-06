@@ -163,5 +163,7 @@ button:disabled { cursor: default; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-.sampler-link { margin-left: auto; margin-right: 12px; color: var(--paper); font-size: 14px; text-decoration: none; }
+.masthead-links { display: flex; gap: clamp(10px, 2vw, 24px); margin-left: auto; margin-right: 12px; }
+.sampler-link { color: var(--paper); font-size: 14px; text-decoration: none; }
+@media (max-width: 460px) { .masthead-links { margin-right: 2px; } .sampler-link { font-size: 11px; } }
 .sampler-link:hover { text-decoration: underline; text-underline-offset: .25em; }

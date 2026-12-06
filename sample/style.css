@@ -232,3 +232,54 @@ dialog::backdrop { background: #1b1713a0; }
 .rebuild-options .controls, #bearStemCompare, #listenStems { margin-top: 8px; }
 .rebuild-panel audio { margin-top: 10px; }
 @media (max-width:600px) { .rebuild-inputs { grid-template-columns: minmax(0,1fr); } }
+
+/* Presentation mode sits inside the dark slide stage. */
+.in-slides {
+  color-scheme: dark;
+  color: #f2efe9;
+  background: #141414;
+  scroll-padding-top: 8px;
+  scrollbar-color: #74676d #141414;
+  --paper: #191919;
+  --ink: #f2efe9;
+  --muted: #bcb6b1;
+  --rule: #4a4145;
+  --soft: #272225;
+  --accent: #eda5b9;
+}
+.in-slides .masthead,
+.in-slides .studio-hero,
+.in-slides .track-nav,
+.in-slides #audioAnalysis,
+.in-slides #rebuild,
+.in-slides .archive-note { display: none; }
+.in-slides #studio { width: 100%; padding: 8px 12px 18px; }
+.in-slides #status { min-height: 24px; padding: 4px 2px; }
+.in-slides section { padding: clamp(12px, 1.6vw, 20px); }
+.in-slides .studio-grid, .in-slides .lower { gap: 10px; }
+.in-slides .lower { margin-top: 10px; }
+.in-slides #bank { max-height: 300px; overflow-y: auto; }
+.in-slides .panel-head { margin-bottom: 9px; }
+.in-slides .project-actions { margin-bottom: 8px; }
+.in-slides .original { margin-block: 8px; }
+.in-slides .wave-controls { padding-top: 8px; }
+.in-slides button, .in-slides select, .in-slides input[type="number"] { border-radius: 0; }
+.in-slides :is(.hot, .play-source, button.on) { background: var(--accent); color: #23151c; }
+.in-slides :is(.hot, .play-source, button.on):hover:not(:disabled) { background: #fac8d6; }
+.in-slides .screen { border-color: var(--rule); background: #111111; }
+.in-slides #position { color: var(--accent); }
+.in-slides .pad { background: #211e20; border-color: var(--rule); border-top-width: 1px; }
+.in-slides .pad kbd { background: #362b32; color: var(--accent); }
+.in-slides #trackScroll { background: #171717; }
+.in-slides #trackCanvas { background: repeating-linear-gradient(90deg,#d7c0cd25 0 1px,transparent 1px var(--beat)); }
+.in-slides #ticks { background: #272326; color: var(--muted); }
+.in-slides .lane-label { border-color: var(--rule); background: #eeeeee07; }
+.in-slides .lane-label:nth-child(even) { background: #00000024; }
+.in-slides .lane-label span { background: #242124; color: var(--muted); }
+.in-slides #line .block { background: #4b3540; border-color: #826273; color: #fff1f5; }
+.in-slides #line .block.lit { background: var(--accent); color: #23151c; }
+.in-slides #head { background: var(--accent); }
+.in-slides #head::before { border-top-color: var(--accent); }
+.in-slides .knob i { border-color: #a88e9d; background: #403139; }
+.in-slides #drumGrid .drum-step { background: #30282d; }
+.in-slides #drumGrid .drum-step[aria-pressed="true"] { background: var(--accent); border-color: #b8768b; }

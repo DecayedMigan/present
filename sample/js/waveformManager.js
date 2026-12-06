@@ -2,11 +2,11 @@ import WaveSurfer from "wavesurfer.js";
 import Regions from "wavesurfer.js/dist/plugins/regions.esm.js";
 import Zoom from "wavesurfer.js/dist/plugins/zoom.esm.js";
 const by = (id) => document.getElementById(id);
-export function waveform(onSelect) {
+export function waveform(onSelect, height = 132) {
   const regions = Regions.create();
   const wave = WaveSurfer.create({
     container: "#wave",
-    height: 132,
+    height,
     waveColor: "#d5cdc1",
     progressColor: "#ed735d",
     cursorColor: "#f99c86",
