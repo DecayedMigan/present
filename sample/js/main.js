@@ -191,7 +191,8 @@ function enterSource(s){
   showSource([...path,{id:s.id,name:s.name,start:s.start,end:s.end}]);
 }
 function onSourceWaveform(slice) {
-  return slice && !slice.drum && !slice.stem && slice.source!=="replayed-notes";
+  return slice && !slice.drum && !slice.stem &&
+    !["replayed-notes","recorded-samples"].includes(slice.source);
 }
 function highlightSlice(s){
   if(!onSourceWaveform(s))return editor.highlight(null);
@@ -394,7 +395,8 @@ async function load(id, file, record) {
   if (record?.reconstruction && record.clips && isAutomaticDraft(record)) {
     const sourceBank=record.bank.filter(slice=>!slice.stem);
     const ids=new Set(sourceBank.map(slice=>slice.id));
-    const auxiliary=(record.auxiliary ?? []).filter(asset=>["backing","verified-piano","verified-other","replayed-notes"].includes(asset.kind));
+    const auxiliary=(record.auxiliary ?? []).filter(asset=>["backing","verified-piano","verified-other",
+      "replayed-notes","recorded-samples"].includes(asset.kind));
     record={...record,bank:sourceBank,clips:record.clips.filter(clip=>ids.has(clip.sliceId)),auxiliary,introFile:undefined};
   }
   const ticket = ++revision;

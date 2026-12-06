@@ -5,7 +5,7 @@ export function smoothJoins(phrases, sourceDuration, reconstructed=false) {
     const left = previous.get(phrase.lane);
     previous.set(phrase.lane, phrase);
     if (!left || left.s.drum || phrase.s.drum || left.s.stem || phrase.s.stem ||
-        left.s.source==="replayed-notes" || phrase.s.source==="replayed-notes") continue;
+        [left.s.source,phrase.s.source].some(source=>["replayed-notes","recorded-samples"].includes(source))) continue;
     const gap = phrase.start-left.end;
     if (Math.abs(gap) > (reconstructed ? .003 : 1e-7)) continue;
     const preferred = phrase.s.retrigger ? .006 : reconstructed ? .024 : .016;

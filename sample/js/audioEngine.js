@@ -42,7 +42,7 @@ export function sound(slice, time = Tone.now(), envelope = {}) {
     kitHit(slice.drum,time,{offset:slice.start,duration,velocity:slice.velocity});
     return;
   }
-  const gain = new Tone.Gain(0).connect(volume);
+  const gain = new Tone.Gain(0).connect(slice.percussion ? beatvol : volume);
   const attack = Math.min(envelope.fadeIn ?? 0.005, duration / 2);
   const release = Math.min(envelope.fadeOut ?? 0.005, duration / 2);
   const level = (slice.gain ?? 1)*(slice.rendered?.gain ?? 1);

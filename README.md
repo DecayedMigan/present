@@ -12,7 +12,13 @@
 
 「史诗 × 白鸽」标签打开本地已确认编排的发布版。预设菜单也提供《轻熟女 27》和《关于小熊》的自动重建。发布版自带来源录音和预渲染切片，可在静态网站播放并继续编辑。A/B 可选取本机成品作对照。
 
-「White Dress」提供 3 分 35 秒的全曲 beat。采样轨使用 The Emotions 的《I Could Never Be Happy》切片。鼓轨使用工作台鼓样，低音、吉他、键盘和和声依据转录的音符复奏。每次触发都可单独编辑。复奏音色由 `sample/scripts/replay_instrument_notes.py` 合成，成品录音可在 A/B 对照中选取。
+「White Dress」提供 3 分 35 秒的实录音源编排。The Emotions 的《I Could Never Be Happy》依据低音波形核对开头两轮的切点。鼓、贝斯、吉他、钢琴和弦乐各用实录素材重排。转录和配器是重建估计，成品可在 A/B 中选取。录音由 `sample/scripts/pack_recorded_instruments.py` 选样和打包。
+
+White Dress 的实录素材来自以下 CC0 录音库。
+
+- 吉他和贝斯使用 Karoryfer 的录音。[Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar/releases/tag/v1.001) · [Fashionbass](https://github.com/sfzinstruments/karoryfer.fashionbass)
+- 钢琴使用 Knight 立式钢琴，弦乐使用小提琴组。[VCSL](https://github.com/sgossner/VCSL) · [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)
+- 鼓组由 Austin McMahon 实录，使用不同力度和麦克风的击打。[Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums)
 
 Git 标签 `present-before-sampler` 指向接入采样工作台前的唱片展版本。
 

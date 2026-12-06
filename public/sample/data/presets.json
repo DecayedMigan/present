@@ -74,6 +74,6 @@
   "whiteDress": {
     "openReconstruction": true,
     "reconstructionUrl": "data/white-dress-reconstruction.json",
-    "culturalContext": "全曲伴奏编排。使用 The Emotions 的原曲切片，并独立重建鼓、低音、吉他、键盘和和声。"
+    "culturalContext": "全曲实录音源版。The Emotions 的开头两轮按波形重新对齐，其余声部使用真实乐器录音编排。"
   }
 }
