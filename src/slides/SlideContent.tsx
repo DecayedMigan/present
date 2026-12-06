@@ -239,9 +239,9 @@ export function LocalizationSlide() {
           <p>MC HotDog and Miaca Kuan bring the melody into Taiwanese hip-hop.</p>
         </article>
       </div>
-      <div className="localization-note">
-        <p>Localization happens through sound as well as lyrics.</p>
-        <a className="slide-source" href={references.schweig} target="_blank" rel="noreferrer">Meredith Schweig · <cite>Renegade Rhymes</cite> (2022)</a>
+      <div className="schweig-context">
+        <p>In her book <cite>Renegade Rhymes</cite>, Meredith Schweig examines how Taiwanese rap developed into a form of local storytelling, particularly in the decades following the end of martial law.</p>
+        <p>I would argue that this localization happens through sound as well as lyrics.</p>
       </div>
     </>
   )
@@ -267,9 +267,9 @@ export function MeaningSlide() {
         </article>
         <Wave className="shared-wave" />
       </div>
-      <div className="schweig-context">
-        <p>In her book <cite>Renegade Rhymes</cite>, Meredith Schweig examines how Taiwanese rap developed into a form of local storytelling, particularly in the decades following the end of martial law.</p>
-        <p>I would argue that this localization happens through sound as well as lyrics.</p>
+      <div className="recontextualization">
+        <h2>Cultural Recontextualization</h2>
+        <p>Existing music acquires new meanings when placed within a different narrative, social environment, or cultural context.</p>
       </div>
       <p className="closing-line">Preserving memory. Challenging meaning. Creating new stories.</p>
     </>

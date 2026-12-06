@@ -390,3 +390,17 @@ a { text-underline-offset: .24em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+@media (min-width: 701px) {
+  .deck-localization .slide-content { gap: 12px; padding-block: 8px; }
+  .deck-localization .slide-heading h1 { font-size: clamp(36px, 4.2vw, 64px); }
+  .deck-localization .confluence { height: clamp(210px, 33dvh, 320px); }
+  .deck-localization .schweig-context { gap: 20px; }
+}
+@media (min-width: 701px) {
+  .deck-localization .confluence { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
+  .deck-localization .confluence-lines { display: none; }
+  .deck-localization .confluence-node { position: static; width: auto; padding: 5px 10px 5px 12px; border-left: 1px solid var(--accent); }
+  .deck-localization .confluence-node h2 { font-size: clamp(19px, 2vw, 27px); }
+  .deck-localization .confluence-node p { font-size: clamp(15px, 1.2vw, 18px); }
+}
