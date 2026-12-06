@@ -191,7 +191,10 @@ export function ComparisonSlide() {
         ))}
       </div>
       {failure && <p role="status" className="audio-error">{failure}</p>}
-      <blockquote className="research-question">Can the same melody express two contradictory ideas about love?</blockquote>
+      <div className="research-question">
+        <p>How can the same melody express such different ideas?</p>
+        <p>To understand this, let's first experience how sampling works.</p>
+      </div>
     </>
   )
 }
