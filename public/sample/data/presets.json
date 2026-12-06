@@ -70,5 +70,10 @@
     "openReconstruction": true,
     "reconstructionUrl": "data/shishi-baige-reconstruction.json",
     "culturalContext": "采样来源为伍佰《白鸽》。编排包含来源切片和工作台鼓组。"
+  },
+  "whiteDress": {
+    "openReconstruction": true,
+    "reconstructionUrl": "data/white-dress-reconstruction.json",
+    "culturalContext": "前奏的两轮主采样，取自 The Emotions 的《I Could Never Be Happy》。"
   }
 }

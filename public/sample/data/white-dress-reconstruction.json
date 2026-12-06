@@ -1,0 +1,139 @@
+{
+  "key": "auto-rebuild:white-dress",
+  "name": "White Dress × The Emotions · 主采样重建",
+  "track": "local",
+  "reconstruction": true,
+  "automaticDraft": true,
+  "auxiliary": [],
+  "bank": [
+    {
+      "id": "d5e81d46-f714-4f7a-8a18-99f6d66b6be4",
+      "name": "The Emotions 1",
+      "start": 0.16278,
+      "end": 2.8415228068275002,
+      "speed": 1.00499,
+      "pitch": -0.06824,
+      "retrigger": false
+    },
+    {
+      "id": "7c69255d-2aaf-49a6-9003-73b022b65bc5",
+      "name": "The Emotions 2",
+      "start": 2.8415228068275002,
+      "end": 5.520265613655,
+      "speed": 1.00499,
+      "pitch": -0.06824,
+      "retrigger": false
+    },
+    {
+      "id": "640c3412-ebd6-43fe-81bf-6241e8910441",
+      "name": "The Emotions 3",
+      "start": 5.520265613655,
+      "end": 8.1990084204825,
+      "speed": 1.00499,
+      "pitch": -0.06824,
+      "retrigger": false
+    },
+    {
+      "id": "67001605-ab28-4393-8b2d-22b5f3161ee4",
+      "name": "The Emotions 4",
+      "start": 8.1990084204825,
+      "end": 10.87775122731,
+      "speed": 1.00499,
+      "pitch": -0.06824,
+      "retrigger": false
+    }
+  ],
+  "clips": [
+    {
+      "uid": "ed03c67a-4f79-480b-a72f-70348e733221",
+      "sliceId": "d5e81d46-f714-4f7a-8a18-99f6d66b6be4",
+      "lane": 0,
+      "beat": 0,
+      "in": 0.16278,
+      "out": 2.8415228068275002
+    },
+    {
+      "uid": "6b9cf0a8-8483-4050-9363-33d833a57fbf",
+      "sliceId": "7c69255d-2aaf-49a6-9003-73b022b65bc5",
+      "lane": 0,
+      "beat": 4,
+      "in": 2.8415228068275002,
+      "out": 5.520265613655
+    },
+    {
+      "uid": "23ff6a0e-d4a3-403d-8c2e-a21f64945259",
+      "sliceId": "640c3412-ebd6-43fe-81bf-6241e8910441",
+      "lane": 0,
+      "beat": 8,
+      "in": 5.520265613655,
+      "out": 8.1990084204825
+    },
+    {
+      "uid": "045eade9-222a-45c0-82be-ceb379938920",
+      "sliceId": "67001605-ab28-4393-8b2d-22b5f3161ee4",
+      "lane": 0,
+      "beat": 12,
+      "in": 8.1990084204825,
+      "out": 10.87775122731
+    },
+    {
+      "uid": "6c3f5d20-c6d2-41ea-92eb-a773dd99bfe1",
+      "sliceId": "d5e81d46-f714-4f7a-8a18-99f6d66b6be4",
+      "lane": 0,
+      "beat": 16,
+      "in": 0.16278,
+      "out": 2.8415228068275002
+    },
+    {
+      "uid": "b358d9ea-37e4-4bca-addf-4987ad199e3b",
+      "sliceId": "7c69255d-2aaf-49a6-9003-73b022b65bc5",
+      "lane": 0,
+      "beat": 20,
+      "in": 2.8415228068275002,
+      "out": 5.520265613655
+    },
+    {
+      "uid": "84f03051-1051-450f-b5af-36bfb468aa54",
+      "sliceId": "640c3412-ebd6-43fe-81bf-6241e8910441",
+      "lane": 0,
+      "beat": 24,
+      "in": 5.520265613655,
+      "out": 8.1990084204825
+    },
+    {
+      "uid": "8828df12-4fcd-48c4-87cf-5d246e16f20f",
+      "sliceId": "67001605-ab28-4393-8b2d-22b5f3161ee4",
+      "lane": 0,
+      "beat": 28.000000000000004,
+      "in": 8.1990084204825,
+      "out": 10.87775122731
+    }
+  ],
+  "rebuildVersion": "white-dress-intro-v1",
+  "laneCount": 1,
+  "tail": 0,
+  "laneNames": [
+    "原曲采样"
+  ],
+  "mix": {
+    "bpm": 90.0413430454177,
+    "drums": "off",
+    "loop": false,
+    "volume": 0
+  },
+  "savedAt": 1796549385492,
+  "sourceUrl": "audio/originals/i-could-never-be-happy.mp3",
+  "sourceName": "The Emotions - I Could Never Be Happy.mp3",
+  "prepared": {
+    "url": "audio/reconstructions/white-dress-phrases.flac",
+    "gain": 1.0,
+    "offsets": {
+      "[\"\",162780,10901871,1004990,-68240]": 0,
+      "[\"\",162780,10877751,1004990,-68240]": 0,
+      "[\"\",162780,2841523,1004990,-68240]": 0,
+      "[\"\",2841523,5520266,1004990,-68240]": 117546,
+      "[\"\",5520266,8199008,1004990,-68240]": 235092,
+      "[\"\",8199008,10877751,1004990,-68240]": 352638
+    }
+  }
+}
