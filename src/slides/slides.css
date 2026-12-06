@@ -263,7 +263,7 @@ a { text-underline-offset: .24em; }
 .mandopop, .beatmaking { left: 30%; }
 .japan, .mandopop { bottom: 55%; }
 .hiphop, .beatmaking { bottom: 8%; --accent: var(--accent-2); }
-.taiwan { left: 72.5%; width: 25.5%; padding-inline: 1.3%; top: 54%; border-left: 1px solid var(--accent); }
+.taiwan { left: 72.5%; width: 25.5%; padding-inline: 1.3%; top: 54%; }
 .taiwan h2 { color: var(--accent); }
 .localization-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .localization-note p { font: 400 clamp(19px, 2.85vw, 40px)/1.15 var(--serif); letter-spacing: -.025em; }
@@ -276,14 +276,14 @@ a { text-underline-offset: .24em; }
 }
 .schweig-context p { color: var(--muted); font-size: var(--body-size); line-height: 1.38; }
 .schweig-context p + p {
-  padding-left: clamp(13px, 2vw, 28px); border-left: 1px solid var(--accent);
+  padding-left: 0;
   color: var(--paper); font: 400 clamp(19px, 1.9vw, 27px)/1.2 var(--serif);
 }
 .schweig-context cite { color: var(--paper); }
 
 .meaning-pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); padding-bottom: clamp(48px, 7.2dvh, 65px); }
 .meaning-pair article { padding: clamp(6px, .9vw, 12px) clamp(8px, 2.9vw, 39px) clamp(3px, .45vw, 7px) 0; }
-.meaning-pair article + article { border-left: 1px solid var(--rule); padding-inline: clamp(10px, 3.1vw, 46px) 0; }
+.meaning-pair article + article { padding-inline: clamp(10px, 3.1vw, 46px) 0; }
 .meaning-pair article + article .eyebrow { color: var(--accent); }
 .meaning-pair h2 { font: 400 clamp(25px, 4.23vw, 64px)/1.04 var(--serif); letter-spacing: -.035em; margin: .17em 0 .29em; }
 .meaning-pair ul { margin: 0; padding: 0; list-style: none; font-size: var(--body-size); line-height: 1.42; color: var(--muted); }
@@ -343,7 +343,7 @@ a { text-underline-offset: .24em; }
   .audio-toggle { min-height: 39px; gap: 5px; }
   .confluence { height: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 13px; }
   .confluence-lines { display: none; }
-  .confluence-node { position: static; width: auto; padding: 4px 5px 6px 9px; border-left: 1px solid var(--accent); }
+  .confluence-node { position: static; width: auto; padding: 4px 5px 6px 0; }
   .japan { grid-area: 1 / 1; }
   .mandopop { grid-area: 2 / 1; }
   .hiphop { grid-area: 1 / 2; }
@@ -352,7 +352,7 @@ a { text-underline-offset: .24em; }
   .confluence-node h2 { font-size: clamp(19px, 4.8vw, 27px); }
   .research-question { padding-top: 13px; }
   .schweig-context { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .schweig-context p + p { padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--accent); }
+  .schweig-context p + p { padding: 10px 0 0; border-top: 1px solid var(--accent); }
   .meaning-pair { padding-bottom: 52px; }
   .recontextualization { gap: 8px; }
   .conclusion-layout { gap: 24px; }
@@ -375,7 +375,7 @@ a { text-underline-offset: .24em; }
   .deck-meaning .slide-heading h1 { font-size: clamp(38px, 4.45vw, 66px); }
   .meaning-pair h2 { font-size: clamp(24px, 3.75vw, 52px); }
   .schweig-context { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .schweig-context p + p { padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--accent); }
+  .schweig-context p + p { padding: 10px 0 0; border-top: 1px solid var(--accent); }
   .meaning-pair { padding-bottom: clamp(44px, 6.1dvh, 53px); }
   .shared-wave { height: clamp(42px, 6.4dvh, 53px); }
   .slide-heading h1 { font-size: clamp(41px, 4.87vw, 76px); }
@@ -400,7 +400,7 @@ a { text-underline-offset: .24em; }
 @media (min-width: 701px) {
   .deck-localization .confluence { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; }
   .deck-localization .confluence-lines { display: none; }
-  .deck-localization .confluence-node { position: static; width: auto; padding: 5px 10px 5px 12px; border-left: 1px solid var(--accent); }
+  .deck-localization .confluence-node { position: static; width: auto; padding: 5px 10px 5px 0; }
   .deck-localization .confluence-node h2 { font-size: clamp(19px, 2vw, 27px); }
   .deck-localization .confluence-node p { font-size: clamp(15px, 1.2vw, 18px); }
 }
@@ -414,7 +414,7 @@ a { text-underline-offset: .24em; }
   }
   .deck-localization .slide-heading h1 { font-size: clamp(43px, 4.7vw, 70px); }
   .deck-localization .confluence { gap: clamp(14px, 2.4dvh, 24px) clamp(20px, 3vw, 48px); }
-  .deck-localization .confluence-node { padding: 2px 12px 2px 15px; }
+  .deck-localization .confluence-node { padding: 2px 12px 2px 0; }
   .deck-localization .confluence-node h2 { font-size: clamp(21px, 2.1vw, 31px); }
   .deck-localization .confluence-node p { font-size: clamp(17px, 1.45vw, 21px); }
   .deck-localization .schweig-context { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(20px, 4vw, 60px); }
