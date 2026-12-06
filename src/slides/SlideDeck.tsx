@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Maximize2 } from 'lucide-react'
 import { toggleFullscreen } from '../hooks/usePresentationKeyboard'
-import { ComparisonSlide, ConclusionSlide, HipHopIntroSlide, MeaningSlide, SamplingSlide, TitleSlide } from './SlideContent'
+import { ComparisonSlide, ConclusionSlide, HipHopIntroSlide, LocalizationSlide, MeaningSlide, SamplingSlide, TitleSlide } from './SlideContent'
 
 const slides = [
   { id: 'cover', title: 'From Old Records to New Stories', view: TitleSlide },
@@ -9,6 +9,7 @@ const slides = [
   { id: 'sampling', title: 'The Art of Sampling', view: SamplingSlide },
   { id: 'comparison', title: 'Sampling Transforms Cultural Meaning', view: ComparisonSlide },
   { id: 'demo', title: 'Become the Producer', view: null },
+  { id: 'localization', title: 'Global Sounds, Local Stories', view: LocalizationSlide },
   { id: 'meaning', title: 'Same Melody, Different Meaning', view: MeaningSlide },
   { id: 'conclusion', title: 'The Past Is a Creative Resource', view: ConclusionSlide },
 ]
