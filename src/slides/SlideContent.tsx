@@ -154,7 +154,7 @@ export function ComparisonSlide() {
   return (
     <>
       <header className="slide-heading">
-        <h1 id="slide-title">One Melody, Two Stories</h1>
+        <h1 id="slide-title">Sampling Transforms Cultural Meaning</h1>
       </header>
       <div className="record-comparison">
         {[teresa, hotdog].map((recording, index) => (
@@ -199,54 +199,6 @@ export function ComparisonSlide() {
   )
 }
 
-export function LocalizationSlide() {
-  return (
-    <>
-      <header className="slide-heading">
-        <h1 id="slide-title">Global Sounds, Local Stories</h1>
-        <p>How musical traditions travel across cultural boundaries.</p>
-      </header>
-      <div className="confluence">
-        <svg className="confluence-lines" viewBox="0 0 960 330" preserveAspectRatio="none" aria-hidden="true">
-          <path className="melody-line" d="M15 155 H555 C617 155 641 174 696 174 H940" />
-          <path className="hiphop-line" d="M15 310 H555 C617 310 641 174 696 174" />
-          <path className="flow melody-line" d="M15 155 H555 C617 155 641 174 696 174 H940" />
-          <path className="flow hiphop-line" d="M15 310 H555 C617 310 641 174 696 174" />
-        </svg>
-        <article className="confluence-node japan">
-          <span className="eyebrow">1986 · Japanese pop</span>
-          <h2>Toki no Nagare ni Mi o Makase</h2>
-          <p>Teresa Teng records the melody in Japanese.</p>
-        </article>
-        <article className="confluence-node mandopop">
-          <span className="eyebrow">1987 · Mandopop</span>
-          <h2>I Only Care About You</h2>
-          <p>The melody takes on new Mandarin lyrics.</p>
-        </article>
-        <article className="confluence-node hiphop">
-          <span className="eyebrow">1970s–80s · United States</span>
-          <h2>Hip-hop</h2>
-          <p>DJs isolate and extend breaks.</p>
-        </article>
-        <article className="confluence-node beatmaking">
-          <span className="eyebrow">Sample-based hip-hop</span>
-          <h2>Beatmaking</h2>
-          <p>Chopping, looping, and layering become compositional tools.</p>
-        </article>
-        <article className="confluence-node taiwan">
-          <span className="eyebrow">2012 · Taiwan</span>
-          <h2>Qing Shu Nü 27</h2>
-          <p>MC HotDog and Miaca Kuan bring the melody into Taiwanese hip-hop.</p>
-        </article>
-      </div>
-      <div className="localization-note">
-        <p>Localization happens through sound as well as lyrics.</p>
-        <a className="slide-source" href={references.schweig} target="_blank" rel="noreferrer">Meredith Schweig · <cite>Renegade Rhymes</cite> (2022)</a>
-      </div>
-    </>
-  )
-}
-
 export function MeaningSlide() {
   return (
     <>
@@ -267,9 +219,9 @@ export function MeaningSlide() {
         </article>
         <Wave className="shared-wave" />
       </div>
-      <div className="recontextualization">
-        <h2>Cultural Recontextualization</h2>
-        <p>Existing music acquires new meanings when placed within a different narrative, social environment, or cultural context.</p>
+      <div className="schweig-context">
+        <p>In her book <cite>Renegade Rhymes</cite>, Meredith Schweig examines how Taiwanese rap developed into a form of local storytelling, particularly in the decades following the end of martial law.</p>
+        <p>I would argue that this localization happens through sound as well as lyrics.</p>
       </div>
       <p className="closing-line">Preserving memory. Challenging meaning. Creating new stories.</p>
     </>
