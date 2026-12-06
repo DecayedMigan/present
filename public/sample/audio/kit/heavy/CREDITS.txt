@@ -1,0 +1,15 @@
+Boochi44/free-drum-samples, CC0 1.0
+https://github.com/Boochi44/free-drum-samples/tree/77ba31428a079dd8f17c8e144c1e649ea0a198b3
+Re-encoded as 44.1 kHz PCM WAV. Some samples derive from the CC0 TR-808 recordings of Michael Fischer.
+https://github.com/tidalcycles/sounds-tr808-fischer
+
+kick.wav ← 01-hard-trap/kicks/hard-kick-03.wav
+sub808.wav ← 01-hard-trap/808s/808-bass-sub.wav
+snare.wav ← 01-hard-trap/snares/hard-snare-01.wav
+closedHat.wav ← 01-hard-trap/hi-hats/hi-hat-closed-01.wav
+openHat.wav ← 01-hard-trap/open-hats/open-hat-01.wav
+clap.wav ← 01-hard-trap/claps/clap-01.wav
+highTom.wav ← 02-bounce/percs/perc-high-tom.wav
+tom.wav ← 01-hard-trap/percs/perc-low-tom.wav
+floorTom.wav ← 02-bounce/percs/perc-low-tom.wav
+crash.wav ← 01-hard-trap/fx/cy5075.wav

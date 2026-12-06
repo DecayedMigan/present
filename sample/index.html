@@ -10,46 +10,111 @@
   ><link rel="stylesheet" href="style.css" />
   </head>
   <body>
-  <header>
-    <div class="brand"><i>▥</i><strong>采样工作台</strong></div>
-    <a class="present-link" href="../">← 返回留声之间</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#studio" class="brand"><span class="record-mark" aria-hidden="true"></span><strong>采样工作室</strong></a>
+      <nav class="section-nav" aria-label="工作区导航">
+        <a href="#waveformSection">原音</a><a href="#librarySection">素材</a><a href="#timelineSection">编排</a><a href="#mixSection">混音</a>
+      </nav>
+      <a class="present-link" href="../">返回留声之间 <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
-  <main>
-    <nav>
+  <main id="studio">
+    <div class="studio-hero">
+      <img class="hero-image" src="/sample/artwork/record-archive.webp" width="1200" height="800" alt="">
+      <div class="hero-copy">
+        <span class="hero-category">台湾 Hip-Hop</span>
+        <h1>采样工作室</h1>
+        <p>剪辑原录音，重排节奏与乐句。</p>
+      </div>
+    </div>
+    <nav class="track-nav" aria-label="曲目与工具">
       <div id="tabs">
         <button data-track="qingshunv">轻熟女 27</button
-        ><button data-track="xiaoxiong">关于小熊</button>
+        ><button data-track="xiaoxiong">关于小熊</button
+        ><button data-track="shishi">史诗 × 白鸽</button>
       </div>
-      <div>
+      <div class="track-actions">
+        <button id="openRebuild" type="button" class="hot" aria-controls="rebuild" aria-expanded="false">用两首歌重建</button>
         <label class="file"
           >↑ 本地音频<input
             id="upload"
             type="file"
-            accept=".mp3,.wav,.ogg" /></label
-        ><small>仅在本地浏览器处理，不上传云端</small>
+            accept=".mp3,.wav,.ogg,.flac,.m4a" /></label
+        ><a class="present-link" href="#audioAnalysis" id="advancedLink">高级分析</a>
       </div>
     </nav>
-    <section>
-      <div class="bar">
-        <div>
-          <small>SAMPLE EDITOR</small>
-          <h1 id="title">载入音频…</h1>
+    <output id="status" role="status"></output>
+    <section id="rebuild" class="rebuild-panel" aria-labelledby="rebuildTitle" hidden>
+      <div class="bar panel-head">
+        <h2 id="rebuildTitle" tabindex="-1">两首歌重建</h2>
+        <button id="closeRebuild" type="button">关闭</button>
+      </div>
+      <p id="analysisAvailability" role="status" hidden></p>
+      <form id="matchForm">
+        <div class="rebuild-inputs">
+          <label>成品歌曲 <input id="analysisTarget" type="file" accept="audio/*"></label>
+          <label>采样来源原曲 <input id="analysisReference" type="file" accept="audio/*"></label>
         </div>
+        <div class="controls">
+          <button id="reconstructSong" type="submit" class="hot">全曲重建到编排轨</button>
+          <button id="hotdogDemo" type="button" hidden>重建《轻熟女 27》</button>
+          <button id="bearDemo" type="button" hidden>重建《关于小熊》</button>
+        </div>
+        <details class="rebuild-options">
+          <summary>只查位置和高级选项</summary>
+          <div class="controls">
+            <button id="matchSubmit" type="submit">全曲查找采样</button>
+            <button id="swapAnalysis" type="button">互换两首</button>
+            <label><input id="analysisReverse" type="checkbox">同时查反向</label>
+            <label><input id="instrumentAudit" type="checkbox">分乐器核验</label>
+          </div>
+        </details>
+      </form>
+        <output id="matchStatus" aria-live="polite"></output>
+        <div id="listenStems" hidden>
+          <button id="listen-vocals">试听分离人声</button>
+          <button id="listen-instrumental">试听去人声伴奏</button>
+          <button id="listen-drums">试听分离鼓轨</button>
+        </div>
+        <div id="bearStemCompare" hidden>
+          <div class="controls">
+            <button id="bearTargetVocals" type="button">成品人声</button>
+            <button id="bearTargetBacking" type="button">成品去人声伴奏</button>
+            <button id="bearTargetPiano" type="button">成品钢琴分轨</button>
+            <button id="bearTargetOther" type="button">成品萨克斯分轨</button>
+            <button id="bearSourcePiano" type="button">原曲钢琴分轨</button>
+            <button id="bearSourceOther" type="button">原曲萨克斯分轨</button>
+          </div>
+        </div>
+        <ol id="matchResults"></ol>
+        <audio id="analysisPlayer" controls></audio>
+    </section>
+    <div class="studio-grid">
+    <section id="waveformSection" class="wave-panel">
+      <div class="bar panel-head">
         <div>
+          <p class="panel-label">原音编辑</p>
+          <h2 id="title">载入音频…</h2>
+        </div>
+      </div>
+      <div class="project-actions">
           <input id="presetName" aria-label="预设名称" placeholder="预设名称" maxlength="60"><button id="savePreset" disabled>保存制作人预设</button><select id="saved" aria-label="已保存的制作人预设"><option value="">载入已存预设…</option></select><button id="preset">↺ 内置预设</button
           ><button id="compare">A/B 成品对照</button
           ><input type="file" id="ref" accept=".mp3,.wav,.ogg" hidden />
-        </div>
       </div>
-      <div class="original"><strong id="sourceLabel">原始音频</strong>
-          <button id="backSource" hidden>上一级</button><button id="rootSource" hidden>返回原曲</button><button id="original" disabled>▶ 播放选区</button>
-          <button id="whole" disabled>选择全曲</button>
-          <span id="position">0.000 s</span></div>
-      <small>单击波形定位，拖选范围试听</small><div class="screen">
+      <div class="screen">
+        <div class="screen-heading"><strong id="sourceLabel">原始音频</strong><span id="position">0.000 s</span></div>
         <div id="wave"></div>
         <div class="ruler"><span>0.000 s</span><span id="length"></span></div>
       </div>
-      <div class="bar controls">
+      <div class="original">
+        <button id="original" class="play-source" disabled>▶ 播放选区</button>
+        <button id="whole" disabled>选择全曲</button>
+        <button id="backSource" hidden>上一级</button>
+        <button id="rootSource" hidden>返回原曲</button>
+      </div>
+      <div class="controls wave-controls">
         <label
           >缩放
           <input id="zoom" type="range" min="1" max="1200" value="1" /></label
@@ -65,8 +130,8 @@
         <button id="cancelSlice">取消编辑</button>
       </div>
     </section>
-    <section>
-      <div class="bar">
+    <section id="librarySection" class="library-panel">
+      <div class="bar panel-head">
         <h2>切片素材库</h2>
         <small>Q W E R　/　A S D F</small>
       </div>
@@ -74,10 +139,11 @@
       <dialog id="renameDialog"><form method="dialog"><label>素材名称 <input id="sliceName" required maxlength="80"></label>
         <button value="save">保存名称</button><button value="cancel" formnovalidate>取消</button></form></dialog>
     </section>
+    </div>
     <div class="lower">
-      <section>
-        <div class="bar">
-          <h2>编排轨</h2><small>Shift 或 Ctrl/⌘ 多选，拖动片段中央可整组平移，拖动两端可裁剪</small>
+      <section id="timelineSection">
+        <div class="bar panel-head">
+          <h2>编排轨</h2><small>Shift 或 Ctrl/⌘ 多选</small>
           <button id="clear">清空</button>
         </div>
         <div class="controls tools">
@@ -86,6 +152,7 @@
           <label>轨道缩放<input type="range" id="scale" min="24" max="160" value="64"></label>
           <label>尾部空拍<input id="tail" type="number" step=".25" min="0" value="0"></label>
         </div>
+        <p id="arrangementHint" class="empty-hint" hidden>从素材库添加切片，即可开始编排。</p>
         <div id="trackScroll"><div id="trackCanvas" tabindex="0" aria-label="编排时间轴"><div id="ticks" title="点击设置播放起点"></div><div id="line"></div><i id="head" hidden></i><i id="snapGuide" hidden></i></div></div>
         <div class="controls inspector"><strong id="clipName">选择片段</strong>
           <label>位置（拍）<input id="beat" type="number" min="0" step=".001"></label>
@@ -93,21 +160,24 @@
           <label>出点（秒）<input id="trimOut" type="number" min="0" step=".001"></label>
           <button id="split">在播放头切开</button><button id="duplicate">复制片段</button><button id="remove">删除片段</button></div>
         <div class="controls">
-          <button id="play" class="hot">▶ 播放</button
+          <button id="previewAuthored" type="button" hidden>试听五击片头</button>
+          <button id="previewTail" type="button" hidden>试听连续尾段</button>
+          <button id="previewTriplet" type="button" hidden>试听三连击</button>
+          <button id="play" class="hot">▶ 播放</button>
           ><label><input id="loop" type="checkbox" checked /> Loop</label
           ><label
             >BPM <input id="bpm" type="number" min="30" max="300" step=".1"
           /></label>
         </div>
       </section>
-      <section>
+      <section id="mixSection">
         <h2>混音台</h2>
         <div class="mix">
           <label
             >鼓组<select id="drums">
               <option value="off">关闭</option>
               <option value="boombap">Boom-Bap</option>
-              <option value="jazzhop">Jazz-Hop</option><option value="custom">自制鼓组 · 原声架子鼓</option>
+              <option value="jazzhop">Jazz-Hop</option><option value="custom">自制鼓组 · 重鼓与 808</option>
             </select></label
           ><label class="knob"
             >Lo-Fi <i aria-hidden="true"></i><output id="cutoff">20 kHz</output
@@ -136,17 +206,32 @@
           /></label>
         </div>
       <div id="drumPanel" hidden>
-          <div class="bar"><h3>原声架子鼓</h3><small>每格十六分音符 · 四拍循环</small></div>
+          <div class="bar"><h3>重鼓与 808</h3><small>每格十六分音符 · 四拍循环</small></div>
           <div class="drum-scroll"><div id="drumGrid" aria-label="鼓组步进编辑器"></div></div>
-          <div class="controls"><button id="previewDrums">▶ 单听鼓组</button><button id="clearDrums">清空节奏</button><a class="kit-credit" href="audio/kit/CREDITS.txt" target="_blank" rel="noopener">采样署名</a></div>
+          <div class="controls"><button id="previewDrums">▶ 单听鼓组</button><button id="clearDrums">清空节奏</button><button id="importDrums">导入鼓点草稿并替换</button><input id="drumDraft" type="file" accept=".json,application/json" hidden><output id="draftStatus" aria-live="polite"></output><a class="kit-credit" href="audio/kit/CREDITS.txt" target="_blank" rel="noopener">原声镲片署名</a> <a class="kit-credit" href="audio/kit/heavy/CREDITS.txt" target="_blank" rel="noopener">重鼓采样出处</a></div>
         </div>
       </section>
     </div>
-    <footer>
+    <section id="audioAnalysis">
+      <details id="advancedAnalysis"><summary>高级音频分析</summary>
+      <button id="analyzeUpload" type="button">查找已上传音频的采样</button>
+      <details>
+        <summary>模型提取鼓点</summary>
+        <form id="drumAnalysisForm" class="controls">
+          <label>音频 <input id="analysisDrumFile" type="file" accept="audio/*" required></label>
+          <label>搜索或截取起点（秒） <input id="analysisDrumStart" type="number" min="0" step=".01" value="0" required></label>
+          <label>音频 BPM <input id="analysisDrumBpm" type="number" min="30" max="300" step=".1" placeholder="自动"></label>
+          <label><input id="analysisDrumAuto" type="checkbox" checked>自动寻找 BPM 和有鼓小节</label>
+          <button id="analysisDrumSubmit" type="submit">提取一小节并替换鼓点</button>
+        </form>
+      </details>
+      <output id="analysisStatus" aria-live="polite"></output>
+      </details>
+    </section>
+    <footer class="archive-note">
       <b>文化档案</b>
       <p id="context"></p>
     </footer>
-    <output id="status" role="status"></output>
   </main>
   <script type="module" src="./js/main.js"></script>
 </body></html>

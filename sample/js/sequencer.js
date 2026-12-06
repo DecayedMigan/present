@@ -52,10 +52,12 @@ export function timeline(getClips, getBank, stop, onSeek) {
   const selected = new Set();
   let clipboard = [], drag;
   let laneCount=4;
+  let laneNames=[];
+  const laneLabel=i=>laneNames[i] ?? "音轨 "+(i+1);
   function setLaneCount(count){
     laneCount=count;
     const current=Number($("targetLane").value);
-    $("targetLane").replaceChildren(...Array.from({length:count},(_,i)=>new Option("音轨 "+(i+1),i)));
+    $("targetLane").replaceChildren(...Array.from({length:count},(_,i)=>new Option(laneLabel(i),i)));
     $("targetLane").value=Math.min(current,count-1);
   }
   setLaneCount(laneCount);
@@ -235,7 +237,7 @@ export function timeline(getClips, getBank, stop, onSeek) {
       lane.top=height;lane.height=18+46*Math.max(1,lane.ends.length);height+=lane.height;
       const label=document.createElement("div");label.className="lane-label";
       label.style.top=lane.top+"px";label.style.height=lane.height+"px";
-      const tag=document.createElement("span");tag.textContent="音轨 "+(i+1);
+      const tag=document.createElement("span");tag.textContent=laneLabel(i);
       label.append(tag);return label;
     });
     const blocks = [...clips]
@@ -408,11 +410,16 @@ export function timeline(getClips, getBank, stop, onSeek) {
   }
   return {
     render, setLaneCount,
+    setLaneNames(names){ laneNames=names; },
     get laneCount(){return laneCount},
     get lane(){return Number($("targetLane").value)},
     forgetCopiedSlice(id) { if (clipboard.some(c=>c.sliceId===id)) clipboard=[]; },
     reset() {
       selected.clear();clipboard=[];drag=cue=null;
+      cursor();
+    },
+    setStartBeat(beat) {
+      cue = Math.max(0,Math.min(beat,lastBeat(getClips(),getBank())));
       cursor();
     },
     get startBeat() { return cue ?? 0; },

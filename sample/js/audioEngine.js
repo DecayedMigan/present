@@ -20,10 +20,11 @@ export const volume = new Tone.Volume(-6).connect(filter);
 export const beatvol = new Tone.Volume(-14).connect(mix);
 // Bring the sampled kit forward at the existing saved fader setting.
 const kitBus = new Tone.Volume(9).connect(beatvol);
-let buffer;
+let buffer, stems={};
 const voices = new Set();
-export function setAudio(decoded) {
+export function setAudio(decoded, auxiliary) {
   buffer = decoded;
+  stems = auxiliary ?? {};
 }
 export function silence() {
   for (const player of drumVoices) player.dispose();
@@ -37,23 +38,30 @@ export function silence() {
 }
 export function sound(slice, time = Tone.now(), envelope = {}) {
   const duration = (slice.end - slice.start) / slice.speed;
+  if (slice.drum) {
+    kitHit(slice.drum,time,{offset:slice.start,duration,velocity:slice.velocity});
+    return;
+  }
   const gain = new Tone.Gain(0).connect(volume);
   const attack = Math.min(envelope.fadeIn ?? 0.005, duration / 2);
   const release = Math.min(envelope.fadeOut ?? 0.005, duration / 2);
+  const level = (slice.gain ?? 1)*(slice.rendered?.gain ?? 1);
   gain.gain.setValueAtTime(0, time);
-  gain.gain.linearRampToValueAtTime(1, time + attack);
-  gain.gain.setValueAtTime(1, time + duration - release);
+  gain.gain.linearRampToValueAtTime(level, time + attack);
+  gain.gain.setValueAtTime(level, time + duration - release);
   gain.gain.linearRampToValueAtTime(0, time + duration);
   // Native resampling reproduces the requested pitch when it matches the
   // speed ratio (within half a cent), without introducing grain boundaries.
   const nativePitch = 12 * Math.log2(slice.speed);
-  const native = Math.abs(nativePitch - slice.pitch) < 0.005;
+  const rendered = slice.rendered;
+  const native = rendered || slice.stem || Math.abs(nativePitch - slice.pitch) < 0.005;
+  const sourceBuffer = rendered?.buffer ?? stems[slice.stem ?? slice.source] ?? buffer;
   const player = native
-    ? new Tone.ToneBufferSource({url:buffer, playbackRate:slice.speed}).connect(gain)
-    : grainSource(slice,gain);
+    ? new Tone.ToneBufferSource({url:sourceBuffer, playbackRate:rendered ? 1 : slice.speed}).connect(gain)
+    : grainSource(slice,gain,sourceBuffer);
   const voice = { player, gain };
   voices.add(voice);
-  player.start(time, native ? slice.start : 0, duration);
+  player.start(time, rendered ? rendered.offset + (slice.renderedSeek ?? 0) : native ? slice.start : 0, duration);
   Tone.getContext().setTimeout(
     () => {
       if (voices.delete(voice)) {
@@ -64,7 +72,7 @@ export function sound(slice, time = Tone.now(), envelope = {}) {
     time - Tone.now() + duration + 0.12,
   );
 }
-function grainSource(slice,gain) {
+function grainSource(slice,gain,buffer) {
   // Crop before granulation so shifted grains cannot read the adjacent phrase.
   const start = Math.floor(slice.start * buffer.sampleRate);
   const size = Math.max(
@@ -104,29 +112,14 @@ export function drum(step, time, style) {
 
 const kitBuffers = new Map();
 let loadingKit;
-function clapBuffer() {
-  const rate=Tone.getContext().sampleRate;
-  const out=Tone.getContext().createBuffer(1,Math.ceil(rate*.26),rate);
-  const samples=out.getChannelData(0);
-  let low=0,high=0;
-  for(let i=0;i<samples.length;i++){
-    const t=i/rate, noise=Math.random()*2-1;
-    low+=(1-Math.exp(-2*Math.PI*1400/rate))*(noise-low);
-    high+=(1-Math.exp(-2*Math.PI*6500/rate))*(noise-high);
-    const burst=t<.034 ? Math.exp(-(t%.011)/.003) : Math.exp(-(t-.034)/.045);
-    samples[i]=1.5*(high-low)*burst*Math.min(1,t/.001,(samples.length-i)/(rate*.006));
-  }
-  return out;
-}
 export function prepareKit(){
   if(!loadingKit){
-    loadingKit=Promise.all(kitSounds.map(async ({id,file})=>{
+    loadingKit=Promise.all(kitSounds.map(async ({id,file,gain=1})=>{
       if(kitBuffers.has(id))return;
-      if(!file){kitBuffers.set(id,clapBuffer());return}
       const response=await fetch("audio/kit/"+file+".wav");
       if(!response.ok)throw new Error("鼓采样载入失败："+file);
       const decoded=await Tone.getContext().decodeAudioData(await response.arrayBuffer());
-      kitBuffers.set(id,decoded);
+      kitBuffers.set(id,{buffer:decoded,gain});
     })).catch(error=>{loadingKit=undefined;throw error});
   }
   return loadingKit;
@@ -134,19 +127,19 @@ export function prepareKit(){
 
 const drumVoices = new Set();
 const openHats = new Set();
-export function kitHit(id,time=Tone.now()){
-  const url=kitBuffers.get(id);
-  if(!url)return;
+export function kitHit(id,time=Tone.now(),{offset=0,duration,velocity=1}={}){
+  const sample=kitBuffers.get(id);
+  if(!sample)return;
   if(id==="closedHat" || id==="openHat"){
     for(const hat of openHats)hat.stop(time);
     openHats.clear();
   }
-  const player=new Tone.ToneBufferSource({url,fadeOut:.008,onended:()=>{
+  const player=new Tone.ToneBufferSource({url:sample.buffer,fadeOut:.008,onended:()=>{
     drumVoices.delete(player);
     openHats.delete(player);
     player.dispose();
   }}).connect(kitBus);
   drumVoices.add(player);
   if(id==="openHat")openHats.add(player);
-  player.start(time);
+  player.start(time,offset,duration,sample.gain*velocity);
 }

@@ -6,10 +6,10 @@ export function waveform(onSelect) {
   const regions = Regions.create();
   const wave = WaveSurfer.create({
     container: "#wave",
-    height: 105,
-    waveColor: "#c9d6a7",
-    progressColor: "#d8aa51",
-    cursorColor: "#ffc26d",
+    height: 132,
+    waveColor: "#d5cdc1",
+    progressColor: "#ed735d",
+    cursorColor: "#f99c86",
     normalize: true,
     sampleRate: 44100,
     plugins: [regions, Zoom.create({ scale: 0.15, maxZoom: 1200 })],
@@ -22,7 +22,7 @@ export function waveform(onSelect) {
     lastEnd = b;
     if (selection) selection.setOptions({ start: a, end: b, resizeStart: anchor == null });
     else
-      selection = regions.addRegion({ id:"selection", start:a, end:b, resizeStart:anchor == null, drag:false, color:"#ffbe4444" });
+      selection = regions.addRegion({ id:"selection", start:a, end:b, resizeStart:anchor == null, drag:false, color:"#e86a4e55" });
     onSelect(a, b, position);
   }
   function snap(t) {
@@ -60,7 +60,7 @@ export function waveform(onSelect) {
       onSelect(0, 0);
     }
   }
-  regions.enableDragSelection({ drag:false, color: "#ffbe4444", minLength: 0.012 });
+  regions.enableDragSelection({ drag:false, color: "#e86a4e55", minLength: 0.012 });
   regions.on("region-created", (r) => {
     if (!r.id.startsWith("region-")) return;
     // Drag selections also emit region-updated on release.
@@ -94,7 +94,7 @@ export function waveform(onSelect) {
         id: "light",
         start: slice.start,
         end: slice.end,
-        color: "#ffd26a77",
+        color: "#ff977575",
         drag: false,
         resize: false,
       });

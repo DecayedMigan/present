@@ -8,7 +8,8 @@
     "bpm": 69.8,
     "excerptStart": 12,
     "originalUrl": "audio/originals/qingshunv.mp3",
-    "producerUrl": "data/qingshunv-producer.json"
+    "producerUrl": "data/qingshunv-producer.json",
+    "reconstructionUrl": "data/qingshunv-reconstruction.json"
   },
   "xiaoxiong": {
     "title": "关于小熊",
@@ -62,6 +63,12 @@
     ],
     "bpm": 117.5,
     "excerptStart": 12,
-    "originalUrl": "audio/originals/xiaoxiong.mp3"
+    "originalUrl": "audio/originals/xiaoxiong.mp3",
+    "reconstructionUrl": "data/xiaoxiong-reconstruction.json"
+  },
+  "shishi": {
+    "openReconstruction": true,
+    "reconstructionUrl": "data/shishi-baige-reconstruction.json",
+    "culturalContext": "采样来源为伍佰《白鸽》。编排包含来源切片和工作台鼓组。"
   }
 }

@@ -46,6 +46,18 @@ export function drumMachine(audition) {
   document.getElementById("clearDrums").onclick=()=>restore({});
   return {
     restore, snapshot:()=>({...pattern}),
+    importDraft(draft) {
+      const masks = draft?.pattern;
+      if (draft?.format !== "tw-sampler-drum-draft-v1" ||
+          !Number.isFinite(draft.bpm) || draft.bpm < 30 || draft.bpm > 300 ||
+          !masks || typeof masks !== "object" || Array.isArray(masks) ||
+          !Object.keys(masks).length ||
+          !Object.entries(masks).every(([id,mask]) =>
+            cells.has(id) && Number.isInteger(mask) && mask >= 0 && mask <= 0xffff)) {
+        throw new Error("无法读取鼓点草稿，请选择工作台的鼓点 JSON。");
+      }
+      restore(masks);
+    },
     trigger(step,time,hit){
       for(const {id} of kitSounds)if(pattern[id] & (1<<step))hit(id,time);
     },
