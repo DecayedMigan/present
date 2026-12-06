@@ -66,6 +66,20 @@ export function TitleSlide() {
   )
 }
 
+export function HipHopIntroSlide() {
+  return (
+    <div className="intro-layout">
+      <header className="slide-heading">
+        <h1 id="slide-title">Hip-Hop and Sampling</h1>
+      </header>
+      <div className="intro-prose">
+        <p>Hip-hop emerged in New York in the 1970s. One of its most influential musical techniques is sampling, where producers take fragments from existing recordings and transform them into new music.</p>
+        <p>At first, this might sound like copying. However, as ethnomusicologist Joseph Schloss explains in his book <cite>Making Beats</cite>, hip-hop producers have developed their own aesthetic and ethical principles around sampling.</p>
+      </div>
+    </div>
+  )
+}
+
 const techniques = [
   ['Chopping', 'Isolate musical fragments'],
   ['Pitch & Tempo', 'Transform the sound'],

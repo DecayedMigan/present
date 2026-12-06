@@ -51,9 +51,9 @@ a { text-underline-offset: .24em; }
   color: var(--paper);
   background: var(--ground);
 }
-.deck-2 { --ground: #101010; }
-.deck-4 { --ground: #0e0e0e; }
-.deck-5 {
+.deck-sampling { --ground: #101010; }
+.deck-demo { --ground: #0e0e0e; }
+.deck-localization {
   color-scheme: light;
   --ground: #ebe9df;
   --paper: #181916;
@@ -63,8 +63,8 @@ a { text-underline-offset: .24em; }
   --accent: #244689;
   --accent-2: #8b3b4a;
 }
-.deck-6 { --ground: #141213; }
-.deck-6 .slide-content { gap: clamp(16px, 2.5dvh, 29px); padding-block: clamp(14px, 2.7dvh, 30px); }
+.deck-meaning { --ground: #141213; }
+.deck-meaning .slide-content { gap: clamp(16px, 2.5dvh, 29px); padding-block: clamp(14px, 2.7dvh, 30px); }
 .deck-header, .deck-footer {
   margin: 0 var(--gutter);
   display: flex;
@@ -145,6 +145,17 @@ a { text-underline-offset: .24em; }
 }
 .sleeve-pair time { color: var(--dim); font-variant-numeric: tabular-nums; }
 
+.intro-layout {
+  display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr);
+  gap: clamp(24px, 5.7vw, 90px); align-items: start;
+}
+.intro-layout h1 { text-wrap: balance; }
+.intro-prose {
+  display: grid; gap: clamp(16px, 3.4dvh, 32px);
+  border-top: 1px solid var(--rule); padding-top: clamp(12px, 2.1dvh, 21px);
+  max-width: 50ch; font-size: clamp(18px, 2vw, 30px); line-height: 1.48;
+}
+
 .sampling-layout {
   display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
   align-items: center; gap: clamp(24px, 6vw, 94px);
@@ -221,7 +232,7 @@ a { text-underline-offset: .24em; }
 .research-question { padding-top: 15px; border-top: 1px solid var(--rule); font: 400 clamp(24px, 3.1vw, 49px)/1.15 var(--serif); letter-spacing: -.026em; max-width: 33ch; }
 .audio-error { color: var(--accent); font-size: .85rem; }
 
-.deck-4 .deck-stage { display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(12px, 2.2dvh, 20px); padding: 5px 0 16px; position: relative; }
+.deck-demo .deck-stage { display: grid; grid-template-rows: auto minmax(0,1fr); gap: clamp(12px, 2.2dvh, 20px); padding: 5px 0 16px; position: relative; }
 .demo-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; }
 .demo-heading .slide-heading h1 { font-size: clamp(32px, 4.16vw, 64px); }
 .demo-heading .slide-heading p { margin-top: .32em; font-size: var(--detail-size); }
@@ -234,7 +245,7 @@ a { text-underline-offset: .24em; }
 .workstation { width: 100%; height: 100%; min-height: 0; border: 1px solid var(--rule); background: #141414; }
 .frame-retry { position: absolute; bottom: 28px; left: 14px; padding: 8px 14px; background: var(--ground); border: 1px solid var(--accent); }
 
-.deck-5 .slide-heading h1 { font-size: clamp(36px, 5vw, 80px); }
+.deck-localization .slide-heading h1 { font-size: clamp(36px, 5vw, 80px); }
 .confluence { position: relative; height: clamp(227px, 43dvh, 420px); }
 .confluence-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .confluence-lines path { fill: none; stroke: currentColor; stroke-width: 1; opacity: .65; vector-effect: non-scaling-stroke; }
@@ -310,8 +321,8 @@ a { text-underline-offset: .24em; }
 @media (max-width: 700px) {
   :root { --gutter: 22px; }
   .slide-content { align-content: start; padding-top: 22px; gap: 23px; }
-  .slide-heading h1, .deck-5 .slide-heading h1 { font-size: clamp(36px, 9vw, 60px); }
-  .title-layout, .sampling-layout, .conclusion-layout, .recontextualization { grid-template-columns: minmax(0,1fr); }
+  .slide-heading h1, .deck-localization .slide-heading h1 { font-size: clamp(36px, 9vw, 60px); }
+  .title-layout, .intro-layout, .sampling-layout, .conclusion-layout, .recontextualization { grid-template-columns: minmax(0,1fr); }
   .title-copy h1 { font-size: clamp(40px, 9.3vw, 67px); }
   .title-copy .eyebrow { margin-bottom: 20px; }
   .title-copy { padding-bottom: 0; }
@@ -348,8 +359,8 @@ a { text-underline-offset: .24em; }
 }
 @media (max-height: 765px) and (min-width: 701px) {
   .slide-content { gap: 23px; padding-block: 12px; }
-  .deck-6 .slide-content { gap: 14px; padding-block: 10px; }
-  .deck-6 .slide-heading h1 { font-size: clamp(38px, 4.45vw, 66px); }
+  .deck-meaning .slide-content { gap: 14px; padding-block: 10px; }
+  .deck-meaning .slide-heading h1 { font-size: clamp(38px, 4.45vw, 66px); }
   .meaning-pair h2 { font-size: clamp(24px, 3.75vw, 52px); }
   .meaning-pair { padding-bottom: clamp(53px, 8.7dvh, 72px); }
   .shared-wave { height: clamp(45px, 7.9dvh, 66px); }
