@@ -103,6 +103,10 @@
           <input id="presetName" aria-label="预设名称" placeholder="预设名称" maxlength="60"><button id="savePreset" disabled>保存制作人预设</button><select id="saved" aria-label="已保存的制作人预设"><option value="">载入已存预设…</option></select><button id="preset">↺ 内置预设</button
           ><button id="compare">A/B 成品对照</button
           ><input type="file" id="ref" accept=".mp3,.wav,.ogg" hidden />
+          <label id="soundSourceControl" hidden>编排音源 <select id="soundSource">
+            <option value="original">原版</option>
+            <option value="alternate"></option>
+          </select></label>
       </div>
       <div class="screen">
         <div class="screen-heading"><strong id="sourceLabel">原始音频</strong><span id="position">0.000 s</span></div>

@@ -6,7 +6,7 @@ export const packedPhraseKey = s => JSON.stringify([s.source ?? "",
   ...[s.start,s.end,s.speed,s.pitch].map(value=>Math.round(value*1e6))]);
 const publishedAudio = new WeakMap();
 
-export async function usePublishedPhrases(published,slices,context) {
+export async function usePublishedPhrases(published,slices,context,{required=false}={}) {
   const candidates=slices.filter(s=>!s.drum && !s.stem && published.offsets[packedPhraseKey(s)]!=null);
   if (!candidates.length) return;
   let decoded=publishedAudio.get(published);
@@ -23,8 +23,9 @@ export async function usePublishedPhrases(published,slices,context) {
     for (const slice of candidates) {
       slice.rendered={buffer,offset:published.offsets[packedPhraseKey(slice)]/rate,gain:published.gain};
     }
-  } catch {
+  } catch (error) {
     publishedAudio.delete(published);
+    if (required) throw error;
   }
 }
 

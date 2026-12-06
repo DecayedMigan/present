@@ -1,0 +1,18 @@
+Virtuosity Drums by Versilian Studios and Karoryfer Samples
+Drummer Austin McMahon. CC0 1.0.
+https://github.com/sfzinstruments/virtuosity_drums/tree/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc
+
+room / kick / soft: Samples/mid/kick/mid_kick_snon_vl2_rr1.flac
+room / kick / loud: Samples/mid/kick/mid_kick_snon_vl4_rr1.flac
+room / snare / soft: Samples/mid/snare/mid_snare_center_vl5.flac
+room / snare / loud: Samples/mid/snare/mid_snare_center_vl11.flac
+room / closedHat / soft: Samples/oh/hh/oh_hh_closed_vl2_rr1.flac
+room / closedHat / loud: Samples/oh/hh/oh_hh_closed_vl4_rr1.flac
+room / crash / soft: Samples/oh/crash/oh_crash_crash_vl1_rr1.flac
+room / crash / loud: Samples/oh/crash/oh_crash_crash_vl3_rr1.flac
+close / kick / soft: Samples/kickmic/kick/kickmic_kick_snon_vl2_rr1.flac
+close / kick / loud: Samples/kickmic/kick/kickmic_kick_snon_vl4_rr1.flac
+close / snare / soft: Samples/snaremic/snare/snaremic_snare_center_vl5.flac
+close / snare / loud: Samples/snaremic/snare/snaremic_snare_center_vl11.flac
+close / tom / soft: Samples/mid/ltom/mid_ltom_center_vl4.flac
+close / tom / loud: Samples/mid/ltom/mid_ltom_center_vl10.flac

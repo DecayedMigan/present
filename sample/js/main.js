@@ -26,6 +26,16 @@ const publishedPresets = (await Promise.allSettled(Object.entries(tracks)
     if (!response.ok) throw new Error("内置重建预设暂不可用。");
     return {...await response.json(),catalogTrack};
   }))).filter(result=>result.status==="fulfilled").map(result=>result.value);
+const alternateSounds = new Map();
+for (const preset of publishedPresets) {
+  const choice = tracks[preset.catalogTrack].alternateSound;
+  if (!choice) continue;
+  alternateSounds.set(preset.catalogTrack, {
+    ...choice,
+    rebuildVersion:preset.rebuildVersion,
+    prepared:choice.phraseUrl ? {...preset.prepared,url:choice.phraseUrl,gain:1} : undefined,
+  });
+}
 let track,
   source,
   bank = [],
@@ -38,6 +48,7 @@ let track,
   localFile,
   localReferenceFile,
   localPreset,
+  alternateSound,
   savedRecords = [];
 const rail = timeline(
   () => line,
@@ -49,6 +60,14 @@ const refs = new Map();
 const refPlayer = new Audio();
 refPlayer.loop = true;
 const status = (msg) => ($("status").textContent = msg);
+const soundSource = $("soundSource");
+const activeAlternate = () => soundSource.value === "alternate" ? alternateSound : undefined;
+soundSource.onchange = () => {
+  if (!loaded || !alternateSound) return;
+  stop();
+  audio.setArrangementTrim(activeAlternate()?.trimDb);
+  status("已切换编排音源 · " + soundSource.selectedOptions[0].textContent);
+};
 let drumSolo=false;
 const drumEditor=drumMachine(async id=>{
   const token=epoch;
@@ -278,9 +297,10 @@ function param(s, field, name, min, max, step) {
 async function preview(s) {
   stop();
   const token = epoch;
-  const previewSlice={...s};
+  const drumRecording=activeAlternate()?.drums;
+  const previewSlice={...s,drumRecording};
   try {
-    await Promise.all([audio.unlock(),s.drum ? audio.prepareKit() : undefined,
+    await Promise.all([audio.unlock(),s.drum ? audio.prepareKit(drumRecording,[s.drum]) : undefined,
       canPrepare() ? prepareProjectPhrases([previewSlice]) : undefined]);
   } catch(error) {
     if (token===epoch) status(error.message);
@@ -410,6 +430,11 @@ async function load(id, file, record) {
   localFile = file;
   localReferenceFile = record?.referenceFile;
   localPreset = id === "local" ? record : null;
+  const choice = alternateSounds.get(localPreset?.catalogTrack);
+  alternateSound = localPreset && choice?.rebuildVersion===localPreset.rebuildVersion ? choice : undefined;
+  $("soundSourceControl").hidden=true;
+  soundSource.value = alternateSound && record.soundSource==="alternate" ? "alternate" : "original";
+  audio.setArrangementTrim(activeAlternate()?.trimDb);
   $("compare").textContent = record?.instrumentalComparison ? "A/B 伴奏对照" : "A/B 成品对照";
   $("previewAuthored").hidden = record?.patternStart == null;
   $("previewAuthored").textContent = record?.authored ? "试听手工五击" : "试听片头短切";
@@ -522,6 +547,10 @@ async function load(id, file, record) {
     $("savePreset").disabled = false;
     $("length").textContent = decoded.duration.toFixed(3) + " s";
     loaded = true;
+    if (alternateSound) {
+      soundSource.options[1].textContent=alternateSound.label;
+      $("soundSourceControl").hidden=false;
+    }
     $("original").disabled = $("whole").disabled = false;
     render();
     status(id==="xiaoxiong" ? "Ben Webster 原曲已载入，拖选切片即可编排。"
@@ -531,6 +560,11 @@ async function load(id, file, record) {
   }
 }
 async function prepareProjectPhrases(slices) {
+  const alternate = activeAlternate();
+  if (alternate?.prepared) {
+    await usePublishedPhrases(alternate.prepared,slices,getContext(),{required:true});
+    return;
+  }
   if (localPreset?.prepared) {
     await usePublishedPhrases(localPreset.prepared,slices,getContext());
     return;
@@ -553,13 +587,21 @@ function useLocalRender(){
     ["127.0.0.1","localhost","[::1]"].includes(location.hostname);
 }
 function canPrepare() {
-  return localPreset?.prepared || useLocalRender();
+  return activeAlternate()?.prepared || localPreset?.prepared || useLocalRender();
 }
 async function play(solo=false) {
   if (!loaded || (!solo && !line.length && $("drums").value!=="custom")) return status("请先把切片加入编排轨。");
   stop();
   const token = epoch;
-  try { await Promise.all([audio.unlock(),$("drums").value!=="off" || bank.some(s=>s.drum) ? audio.prepareKit() : undefined]); }
+  const drumRecording=activeAlternate()?.drums;
+  const drumIds=bank.filter(s=>s.drum).map(s=>s.drum);
+  try {
+    await Promise.all([
+      audio.unlock(),
+      $("drums").value!=="off" ? audio.prepareKit() : undefined,
+      !solo && drumIds.length ? audio.prepareKit(drumRecording,drumIds) : undefined,
+    ]);
+  }
   catch(e){status(e.message);return}
   if (token !== epoch) return;
   const tr = audio.transport;
@@ -577,6 +619,7 @@ async function play(solo=false) {
       end: c.out,
       velocity: c.velocity,
       gain:c.gain ?? original.gain,
+      drumRecording,
     };
     const start = c.beat * beat;
 
@@ -721,6 +764,7 @@ $("savePreset").onclick = async () => {
     name,
     track,
     catalogTrack:localPreset?.catalogTrack,
+    soundSource:alternateSound ? soundSource.value : undefined,
     prepared:localPreset?.prepared,
     file: localFile,
     referenceFile: localReferenceFile,

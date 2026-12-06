@@ -1,4 +1,5 @@
 import { kitSounds } from "./kitSounds.js";
+import { recordedKit } from "./recordedKit.js";
 import * as Tone from "tone";
 export const transport = Tone.getTransport();
 export const unlock = () => Tone.start();
@@ -15,11 +16,15 @@ const peakGuard = new Tone.WaveShaper(x => {
 }, 16385).connect(outputCeiling);
 peakGuard.oversample = "2x";
 const mix = new Tone.Gain(0.25).connect(peakGuard);
+export function setArrangementTrim(decibels=0) {
+  mix.gain.value = 0.25 * Tone.dbToGain(decibels);
+}
 export const filter = new Tone.Filter(20000, "lowpass").connect(mix);
 export const volume = new Tone.Volume(-6).connect(filter);
 export const beatvol = new Tone.Volume(-14).connect(mix);
 // Bring the sampled kit forward at the existing saved fader setting.
 const kitBus = new Tone.Volume(9).connect(beatvol);
+const recordedKitBus = new Tone.Volume(6).connect(beatvol);
 let buffer, stems={};
 const voices = new Set();
 export function setAudio(decoded, auxiliary) {
@@ -39,7 +44,7 @@ export function silence() {
 export function sound(slice, time = Tone.now(), envelope = {}) {
   const duration = (slice.end - slice.start) / slice.speed;
   if (slice.drum) {
-    kitHit(slice.drum,time,{offset:slice.start,duration,velocity:slice.velocity});
+    kitHit(slice.drum,time,{offset:slice.start,duration,velocity:slice.velocity,recording:slice.drumRecording});
     return;
   }
   const gain = new Tone.Gain(0).connect(slice.percussion ? beatvol : volume);
@@ -112,7 +117,7 @@ export function drum(step, time, style) {
 
 const kitBuffers = new Map();
 let loadingKit;
-export function prepareKit(){
+function prepareLegacyKit(){
   if(!loadingKit){
     loadingKit=Promise.all(kitSounds.map(async ({id,file,gain=1})=>{
       if(kitBuffers.has(id))return;
@@ -124,21 +129,49 @@ export function prepareKit(){
   }
   return loadingKit;
 }
+let recordedKitBuffer, loadingRecordedKit;
+function drumRecording(profile,id) {
+  if (!recordedKit[profile]) return undefined;
+  return recordedKit[profile][id] ?? recordedKit.room[id] ?? recordedKit.close[id];
+}
+function prepareRecordedKit() {
+  return loadingRecordedKit ??= (async () => {
+    const response = await fetch("audio/kit/virtuosity-reconstruction.flac");
+    if (!response.ok) throw new Error("无法读取实录鼓组。");
+    recordedKitBuffer = await Tone.getContext().decodeAudioData(await response.arrayBuffer());
+  })().catch(error => {
+    loadingRecordedKit = undefined;
+    throw error;
+  });
+}
+export function prepareKit(recording,ids) {
+  if (!recording || !ids?.some(id=>drumRecording(recording,id))) return prepareLegacyKit();
+  if (ids.every(id=>drumRecording(recording,id))) return prepareRecordedKit();
+  return Promise.all([prepareRecordedKit(),prepareLegacyKit()]);
+}
 
 const drumVoices = new Set();
 const openHats = new Set();
-export function kitHit(id,time=Tone.now(),{offset=0,duration,velocity=1}={}){
-  const sample=kitBuffers.get(id);
+export function kitHit(id,time=Tone.now(),{offset=0,duration,velocity=1,recording}={}){
+  const strikes=drumRecording(recording,id);
+  let sample=kitBuffers.get(id);
+  if (strikes) {
+    const [first,frames] = strikes[velocity<.74 ? 0 : 1];
+    duration = Math.min(duration ?? Infinity,frames / 44100 - offset);
+    if (!recordedKitBuffer || duration<=0) return;
+    offset += first / 44100;
+    sample = {buffer:recordedKitBuffer,gain:1};
+  }
   if(!sample)return;
   if(id==="closedHat" || id==="openHat"){
     for(const hat of openHats)hat.stop(time);
     openHats.clear();
   }
-  const player=new Tone.ToneBufferSource({url:sample.buffer,fadeOut:.008,onended:()=>{
+  const player=new Tone.ToneBufferSource({url:sample.buffer,fadeIn:strikes ? .001 : 0,fadeOut:.008,onended:()=>{
     drumVoices.delete(player);
     openHats.delete(player);
     player.dispose();
-  }}).connect(kitBus);
+  }}).connect(strikes ? recordedKitBus : kitBus);
   drumVoices.add(player);
   if(id==="openHat")openHats.add(player);
   player.start(time,offset,duration,sample.gain*velocity);
