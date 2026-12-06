@@ -18,9 +18,9 @@
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-synthesis: none;
   --ground: #0b0b0b;
-  --paper: #f2efe9;
-  --muted: #b7b3ae;
-  --dim: #aaa49e;
+  --paper: #fffaf5;
+  --muted: #fffaf5;
+  --dim: #fffaf5;
   --rule: #f2efe93b;
   --accent: #eda5b9;
   --accent-2: #d6c9ba;
@@ -56,9 +56,9 @@ a { text-underline-offset: .24em; }
 .deck-demo { --ground: #0e0e0e; }
 .deck-localization {
   --ground: #101010;
-  --paper: #f2efe9;
-  --muted: #b7b3ae;
-  --dim: #aaa49e;
+  --paper: #fffaf5;
+  --muted: #fffaf5;
+  --dim: #fffaf5;
   --rule: #f2efe93b;
   --accent: #eda5b9;
   --accent-2: #d6c9ba;
@@ -403,4 +403,21 @@ a { text-underline-offset: .24em; }
   .deck-localization .confluence-node { position: static; width: auto; padding: 5px 10px 5px 12px; border-left: 1px solid var(--accent); }
   .deck-localization .confluence-node h2 { font-size: clamp(19px, 2vw, 27px); }
   .deck-localization .confluence-node p { font-size: clamp(15px, 1.2vw, 18px); }
+}
+
+/* Presentation text stays bright against the dark stage. */
+.deck-icon:disabled { opacity: 1; color: var(--paper); }
+@media (min-width: 701px) {
+  .deck-localization .slide-content {
+    min-height: 100%; align-content: space-between;
+    gap: clamp(12px, 2.3dvh, 24px); padding-block: clamp(14px, 3dvh, 30px);
+  }
+  .deck-localization .slide-heading h1 { font-size: clamp(43px, 4.7vw, 70px); }
+  .deck-localization .confluence { gap: clamp(14px, 2.4dvh, 24px) clamp(20px, 3vw, 48px); }
+  .deck-localization .confluence-node { padding: 2px 12px 2px 15px; }
+  .deck-localization .confluence-node h2 { font-size: clamp(21px, 2.1vw, 31px); }
+  .deck-localization .confluence-node p { font-size: clamp(17px, 1.45vw, 21px); }
+  .deck-localization .schweig-context { grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: clamp(20px, 4vw, 60px); }
+  .deck-localization .schweig-context p { font-size: clamp(19px, 1.75vw, 25px); line-height: 1.38; }
+  .deck-localization .schweig-context p + p { font: 400 clamp(22px, 2.15vw, 32px)/1.25 var(--serif); }
 }
